@@ -66,101 +66,101 @@
 </head>
 <body class="antialiased selection:bg-[#cd87b9] selection:text-white">
 
-  <div class="max-w-[760px] mx-auto px-4 sm:px-6 py-7 sm:py-10">
+  <div class="max-w-[760px] sm:max-w-[920px] mx-auto px-4 sm:px-8 py-7 sm:py-10">
 
     <!-- 上部ナビゲーション -->
     <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
       <a
         href="index.html"
-        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition"
+        class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition"
       >
-        <svg class="w-3.5 h-3.5 text-[#cd87b9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#cd87b9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
         <span>ポータルへ戻る</span>
       </a>
 
       <a
-        href="https://t.co/25b7pmz2Vp"
+        href="https://docs.google.com/spreadsheets/d/1-LvmD1Nv6Dl6k5awT7keQvMJEe0Qb1L-YUcNXBJ8XgM/edit"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#f3d7eb]/85 bg-white/5 hover:bg-white/15 border border-white/15 transition"
+        class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb]/85 bg-white/5 hover:bg-white/15 border border-white/15 transition"
       >
         <span>スプレッドシート版で見る</span>
-        <svg class="w-3.5 h-3.5 text-[#cd87b9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#cd87b9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
         </svg>
       </a>
     </div>
 
     <!-- ヘッダー -->
-    <header class="relative rounded-3xl p-6 sm:p-7 mb-6 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-2xl">
+    <header class="relative rounded-3xl p-6 sm:p-8 mb-6 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-2xl">
       <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
 
       <div class="relative z-10">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
             <span>🎤🎀🐾</span>
             <span>Singing Stream Setlist</span>
           </span>
-          <span id="lastUpdatedBadge" class="text-[11px] text-[#f3d7eb]/65">
+          <span id="lastUpdatedBadge" class="text-[11px] sm:text-xs text-[#f3d7eb]/65">
             読み込み中...
           </span>
         </div>
 
-        <h1 class="font-maru text-2xl sm:text-3xl font-bold text-white leading-snug mb-2">
+        <h1 class="font-maru text-2xl sm:text-4xl font-bold text-white leading-snug mb-2">
           さくたん 歌枠リスト
         </h1>
-        <p class="text-xs sm:text-sm text-[#f3d7eb]/85 leading-relaxed mb-4">
+        <p class="text-xs sm:text-base text-[#f3d7eb]/85 leading-relaxed mb-5">
           さくたんが歌枠で歌った楽曲のセトリ・キー・歌唱回数を振り返れるまとめページです
         </p>
 
         <!-- サマリー -->
-        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 py-2.5 text-center">
-            <div class="text-[11px] text-[#f3d7eb]/70">歌枠回数</div>
-            <div id="statStreams" class="font-maru text-lg sm:text-xl font-bold text-white mt-0.5">-</div>
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 sm:px-4 py-2.5 sm:py-3.5 text-center">
+            <div class="text-[11px] sm:text-xs text-[#f3d7eb]/70">歌枠回数</div>
+            <div id="statStreams" class="font-maru text-lg sm:text-2xl font-bold text-white mt-0.5">-</div>
           </div>
-          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 py-2.5 text-center">
-            <div class="text-[11px] text-[#f3d7eb]/70">延べ歌唱数</div>
-            <div id="statTotalSongs" class="font-maru text-lg sm:text-xl font-bold text-white mt-0.5">-</div>
+          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 sm:px-4 py-2.5 sm:py-3.5 text-center">
+            <div class="text-[11px] sm:text-xs text-[#f3d7eb]/70">延べ歌唱数</div>
+            <div id="statTotalSongs" class="font-maru text-lg sm:text-2xl font-bold text-white mt-0.5">-</div>
           </div>
-          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 py-2.5 text-center">
-            <div class="text-[11px] text-[#f3d7eb]/70">レパートリー</div>
-            <div id="statUniqueSongs" class="font-maru text-lg sm:text-xl font-bold text-[#f3d7eb] mt-0.5">-</div>
+          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 sm:px-4 py-2.5 sm:py-3.5 text-center">
+            <div class="text-[11px] sm:text-xs text-[#f3d7eb]/70">レパートリー</div>
+            <div id="statUniqueSongs" class="font-maru text-lg sm:text-2xl font-bold text-[#f3d7eb] mt-0.5">-</div>
           </div>
         </div>
       </div>
     </header>
 
     <!-- 検索＆フィルタ -->
-    <section class="glass-card rounded-2xl p-4 mb-6 space-y-3">
-      <div class="flex items-center gap-2">
+    <section class="glass-card rounded-2xl p-4 sm:p-5 mb-6 space-y-3.5">
+      <div class="flex items-center gap-2 sm:gap-3">
         <button
           type="button"
           data-mode="streams"
-          class="tab-btn active flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer"
+          class="tab-btn active flex-1 py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-base font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer"
         >
           📺 配信ごとのセトリ
         </button>
         <button
           type="button"
           data-mode="ranking"
-          class="tab-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer"
+          class="tab-btn flex-1 py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-base font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer"
         >
           👑 曲別 歌唱回数順
         </button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3">
         <div class="sm:col-span-6 relative">
           <input
             id="searchInput"
             type="search"
             placeholder="曲名・アーティスト・タイアップで探す..."
-            class="w-full pl-9 pr-3 py-2 rounded-xl text-xs sm:text-sm bg-black/30 text-white placeholder-[#f3d7eb]/45 border border-white/15 focus:outline-none focus:border-[#cd87b9]"
+            class="w-full pl-9 sm:pl-10 pr-3 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm bg-black/30 text-white placeholder-[#f3d7eb]/45 border border-white/15 focus:outline-none focus:border-[#cd87b9]"
           />
-          <svg class="w-4 h-4 text-[#f3d7eb]/50 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#f3d7eb]/50 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z" />
           </svg>
         </div>
@@ -169,7 +169,7 @@
           <select
             id="genreFilter"
             aria-label="ジャンル絞り込み"
-            class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-[#261722] text-[#f3d7eb] border border-white/15 focus:outline-none focus:border-[#cd87b9]"
+            class="w-full px-3 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm bg-[#261722] text-[#f3d7eb] border border-white/15 focus:outline-none focus:border-[#cd87b9]"
           >
             <option value="">ジャンル：すべて</option>
           </select>
@@ -179,7 +179,7 @@
           <select
             id="keyFilter"
             aria-label="キー絞り込み"
-            class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-[#261722] text-[#f3d7eb] border border-white/15 focus:outline-none focus:border-[#cd87b9]"
+            class="w-full px-3 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm bg-[#261722] text-[#f3d7eb] border border-white/15 focus:outline-none focus:border-[#cd87b9]"
           >
             <option value="">キー：すべて</option>
             <option value="原曲">原曲キー</option>
@@ -189,7 +189,7 @@
         </div>
       </div>
 
-      <div class="flex items-center justify-between text-[11px] text-[#f3d7eb]/65 px-0.5">
+      <div class="flex items-center justify-between text-[11px] sm:text-xs text-[#f3d7eb]/65 px-0.5">
         <span id="resultCountLabel">読み込み中...</span>
         <button id="resetFilterBtn" type="button" class="text-[#cd87b9] hover:underline cursor-pointer">
           条件をリセット
@@ -198,7 +198,7 @@
     </section>
 
     <!-- メイン表示エリア -->
-    <main id="mainContent" class="space-y-4">
+    <main id="mainContent" class="space-y-4 sm:space-y-5">
       <div class="space-y-4">
         <div class="glass-card rounded-2xl p-5 animate-pulse space-y-3">
           <div class="h-5 w-1/3 bg-white/10 rounded"></div>
@@ -215,7 +215,7 @@
           Created by <span class="font-maru font-bold text-white">はるくろ⚓️🎀🐾</span>
         </span>
         <a
-          href="https://x.com/harukuro_aqua"
+          href="https://x.com"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="X プロフィールへ"
@@ -253,7 +253,7 @@
       } else if (keyText.startsWith('-') || keyText.startsWith('－') || keyText.startsWith('−')) {
         styleClass = 'bg-sky-500/20 text-sky-200 border-sky-400/35';
       }
-      return `<span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold border ${styleClass}">${escapeHtml(keyText)}</span>`;
+      return `<span class="inline-block px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold border ${styleClass}">${escapeHtml(keyText)}</span>`;
     }
 
     function escapeHtml(str) {
@@ -305,31 +305,31 @@
 
         const thumbHtml = stream.ytId
           ? `
-            <a href="${escapeHtml(stream.url)}" target="_blank" rel="noopener noreferrer" class="relative shrink-0 w-full sm:w-44 aspect-video rounded-xl overflow-hidden border border-white/15 bg-black/40 group/thumb">
+            <a href="${escapeHtml(stream.url)}" target="_blank" rel="noopener noreferrer" class="relative shrink-0 w-full sm:w-52 aspect-video rounded-xl overflow-hidden border border-white/15 bg-black/40 group/thumb">
               <img src="https://img.youtube.com/vi/${escapeHtml(stream.ytId)}/hqdefault.jpg" alt="${escapeHtml(stream.title)}" loading="lazy" class="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300" />
-              <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-black/75 text-[10px] text-white font-medium">YouTube ↗</span>
+              <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-black/75 text-[10px] sm:text-xs text-white font-medium">YouTube ↗</span>
             </a>
           `
           : '';
 
         const songsRowsHtml = filteredSongs.map((s) => {
           const noteBadge = s.note
-            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">${escapeHtml(s.note)}</span>`
+            ? `<span class="px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-xs font-bold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">${escapeHtml(s.note)}</span>`
             : '';
           const genreBadge = s.genre
-            ? `<span class="px-1.5 py-0.5 rounded text-[10px] bg-white/5 text-[#f3d7eb]/70 border border-white/10">${escapeHtml(s.genre)}</span>`
+            ? `<span class="px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-xs bg-white/5 text-[#f3d7eb]/70 border border-white/10">${escapeHtml(s.genre)}</span>`
             : '';
 
           return `
-            <div class="flex items-start sm:items-center justify-between gap-3 py-2.5 px-3 rounded-xl bg-white/[0.025] hover:bg-white/[0.06] border border-white/[0.06] transition">
-              <div class="flex items-start gap-2.5 min-w-0 flex-1">
-                <span class="shrink-0 w-6 text-right font-maru text-xs font-bold text-[#cd87b9] pt-0.5">${s.no}.</span>
+            <div class="flex items-start sm:items-center justify-between gap-3 py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-xl bg-white/[0.025] hover:bg-white/[0.06] border border-white/[0.06] transition">
+              <div class="flex items-start gap-2.5 sm:gap-3.5 min-w-0 flex-1">
+                <span class="shrink-0 w-6 sm:w-7 text-right font-maru text-xs sm:text-base font-bold text-[#cd87b9] pt-0.5">${s.no}.</span>
                 <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="font-bold text-xs sm:text-sm text-white">${escapeHtml(s.title)}</span>
+                  <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <span class="font-bold text-xs sm:text-lg text-white leading-snug">${escapeHtml(s.title)}</span>
                     ${noteBadge}
                   </div>
-                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#f3d7eb]/70 mt-0.5">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-[#f3d7eb]/70 mt-0.5 sm:mt-1">
                     <span>${escapeHtml(s.artist)}</span>
                     ${s.tieup ? `<span class="text-[#f3d7eb]/45">／ ${escapeHtml(s.tieup)}</span>` : ''}
                     ${s.release ? `<span class="text-[#f3d7eb]/40">(${escapeHtml(s.release)})</span>` : ''}
@@ -337,7 +337,7 @@
                 </div>
               </div>
 
-              <div class="shrink-0 flex flex-col sm:flex-row items-end sm:items-center gap-1.5">
+              <div class="shrink-0 flex flex-col sm:flex-row items-end sm:items-center gap-1.5 sm:gap-2">
                 ${genreBadge}
                 ${renderKeyBadge(s.key)}
               </div>
@@ -346,23 +346,23 @@
         }).join('');
 
         return `
-          <article class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 pb-3.5 border-b border-white/10">
+          <article class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5 pb-3.5 sm:pb-4 border-b border-white/10">
               ${thumbHtml}
               <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-2 mb-1">
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
+                <div class="flex items-center gap-2 mb-1 sm:mb-1.5">
+                  <span class="px-2.5 sm:px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
                     ${escapeHtml(stream.date)}
                   </span>
-                  <span class="text-[11px] text-[#f3d7eb]/65">全 ${stream.songs.length} 曲</span>
+                  <span class="text-[11px] sm:text-xs text-[#f3d7eb]/65">全 ${stream.songs.length} 曲</span>
                 </div>
-                <h2 class="font-maru text-base sm:text-lg font-bold text-white leading-snug">
+                <h2 class="font-maru text-base sm:text-2xl font-bold text-white leading-snug">
                   ${escapeHtml(stream.title)}
                 </h2>
               </div>
             </div>
 
-            <div class="space-y-1.5">
+            <div class="space-y-1.5 sm:space-y-2">
               ${songsRowsHtml}
             </div>
           </article>
@@ -414,40 +414,40 @@
         const keyBadges = Array.from(item.keys).map(renderKeyBadge).join(' ');
         const datesHtml = item.history.slice().reverse().map((h) => {
           if (h.url) {
-            return `<a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-white/5 hover:bg-[#cd87b9]/25 text-[10px] text-[#f3d7eb]/80 border border-white/10 transition">${escapeHtml(h.date)} ↗</a>`;
+            return `<a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded bg-white/5 hover:bg-[#cd87b9]/25 text-[10px] sm:text-xs text-[#f3d7eb]/80 border border-white/10 transition">${escapeHtml(h.date)} ↗</a>`;
           }
-          return `<span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-[#f3d7eb]/70 border border-white/10">${escapeHtml(h.date)}</span>`;
+          return `<span class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded bg-white/5 text-[10px] sm:text-xs text-[#f3d7eb]/70 border border-white/10">${escapeHtml(h.date)}</span>`;
         }).join('');
 
         return `
-          <div class="glass-card rounded-2xl p-4 flex flex-col gap-2.5">
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-2.5 sm:gap-3">
             <div class="flex items-start justify-between gap-3">
-              <div class="flex items-start gap-3 min-w-0">
-                <span class="shrink-0 w-8 h-8 rounded-xl border ${rankStyle} flex items-center justify-center font-maru text-xs font-bold">
+              <div class="flex items-start gap-3 sm:gap-3.5 min-w-0">
+                <span class="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl border ${rankStyle} flex items-center justify-center font-maru text-xs sm:text-sm font-bold">
                   ${rank}
                 </span>
                 <div class="min-w-0">
-                  <h3 class="font-maru text-sm sm:text-base font-bold text-white leading-snug">
+                  <h3 class="font-maru text-sm sm:text-xl font-bold text-white leading-snug">
                     ${escapeHtml(item.title)}
                   </h3>
-                  <p class="text-xs text-[#f3d7eb]/75 mt-0.5">
+                  <p class="text-xs sm:text-sm text-[#f3d7eb]/75 mt-0.5">
                     ${escapeHtml(item.artist)} ${item.tieup ? `／ ${escapeHtml(item.tieup)}` : ''}
                   </p>
                 </div>
               </div>
 
               <div class="shrink-0 text-right">
-                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#cd87b9]/25 text-white border border-[#cd87b9]/45">
+                <span class="inline-block px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#cd87b9]/25 text-white border border-[#cd87b9]/45">
                   ${item.history.length} 回
                 </span>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 sm:pt-2.5 border-t border-white/10">
               <div class="flex flex-wrap items-center gap-1.5">
                 ${keyBadges}
               </div>
-              <div class="flex flex-wrap items-center gap-1">
+              <div class="flex flex-wrap items-center gap-1 sm:gap-1.5">
                 ${datesHtml}
               </div>
             </div>
@@ -463,7 +463,7 @@
         mainContent.innerHTML = `
           <div class="glass-card rounded-2xl p-6 text-center space-y-2 border border-amber-400/40">
             <p class="font-maru font-bold text-amber-200">GASのウェブアプリURLが未設定です</p>
-            <p class="text-xs text-[#f3d7eb]/80">yuuki_sakuna_utawaku_list.html 内の GAS_API_URL にデプロイしたURLを貼り付けるとデータが自動表示されます。</p>
+            <p class="text-xs text-[#f3d7eb]/80">yuuki-sakuna-utawaku-list.html 内の GAS_API_URL にデプロイしたURLを貼り付けるとデータが自動表示されます。</p>
           </div>
         `;
         resultCountLabel.textContent = 'URL未設定';
