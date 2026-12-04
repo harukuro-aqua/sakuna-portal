@@ -460,7 +460,7 @@
       });
     }
 
-    function renderStatRanking() {
+function renderStatRanking() {
       const songs = getAllSongs();
       const map = new Map();
 
@@ -474,8 +474,9 @@
           if (!s.artist) return;
           label = s.artist;
         } else if (currentStatTab === 'anime') {
-          if (!s.tieup || s.tieup.toUpperCase() === 'VOCALOID') return;
-          label = s.tieup;
+          const seriesName = String(s.series || '').trim();
+          if (!seriesName) return;
+          label = seriesName;
         }
         map.set(label, (map.get(label) || 0) + 1);
       });
