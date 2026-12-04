@@ -194,7 +194,7 @@
     <section class="glass-card rounded-2xl p-4 sm:p-6 mb-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-maru text-base sm:text-xl font-bold text-white">🏆 集計ランキング</h2>
-        <span class="text-[11px] sm:text-xs text-[#f3d7eb]/65">項目をタップで検索・絞り込みに反映</span>
+        <span class="text-[11px] sm:text-xs text-[#f3d7eb]/65">スクロールで全件閲覧・タップで絞り込み</span>
       </div>
 
       <div class="flex items-center gap-2">
@@ -209,7 +209,7 @@
         </button>
       </div>
 
-      <div id="statRankingList" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <div id="statRankingList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1">
         <div class="text-xs text-[#f3d7eb]/60">集計を読み込み中...</div>
       </div>
     </section>
@@ -492,9 +492,7 @@
         map.set(label, (map.get(label) || 0) + 1);
       });
 
-      const ranked = Array.from(map.entries())
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 12);
+      const ranked = Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
 
       if (ranked.length === 0) {
         statRankingList.innerHTML = `<div class="text-xs text-[#f3d7eb]/60">表示できるランキングデータがありません</div>`;
