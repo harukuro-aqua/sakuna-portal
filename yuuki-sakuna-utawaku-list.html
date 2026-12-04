@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6HCDZB19E9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6HCDZB19E9');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>さくたん 歌枠リスト 🎀🐾｜結城さくな 応援・制作物まとめ</title>
+  <meta name="description" content="結城さくな（さくたん）が歌枠で歌った楽曲・セトリ・キー・歌唱回数をまとめたアーカイブ" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            maru: ['"Zen Maru Gothic"', '"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #190f16;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(205, 135, 185, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 28%, rgba(158, 88, 138, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 50% 88%, rgba(205, 135, 185, 0.16) 0%, transparent 55%),
+        linear-gradient(180deg, #21141e 0%, #170e15 100%);
+      color: #fff9fc;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(45, 28, 40, 0.66);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 215, 235, 0.16);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #cd87b9 0%, #b1699d 100%);
+      color: #fff9fc;
+      border-color: rgba(255, 249, 252, 0.45);
+      box-shadow: 0 4px 14px rgba(205, 135, 185, 0.35);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#cd87b9] selection:text-white">
+
+  <div class="max-w-[760px] mx-auto px-4 sm:px-6 py-7 sm:py-10">
+
+    <!-- 上部ナビゲーション -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <a
+        href="index.html"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition"
+      >
+        <svg class="w-3.5 h-3.5 text-[#cd87b9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>ポータルへ戻る</span>
+      </a>
+
+      <a
+        href="https://t.co/25b7pmz2Vp"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#f3d7eb]/85 bg-white/5 hover:bg-white/15 border border-white/15 transition"
+      >
+        <span>スプレッドシート版で見る</span>
+        <svg class="w-3.5 h-3.5 text-[#cd87b9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="relative rounded-3xl p-6 sm:p-7 mb-6 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-2xl">
+      <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
+
+      <div class="relative z-10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
+            <span>🎤🎀🐾</span>
+            <span>Singing Stream Setlist</span>
+          </span>
+          <span id="lastUpdatedBadge" class="text-[11px] text-[#f3d7eb]/65">
+            読み込み中...
+          </span>
+        </div>
+
+        <h1 class="font-maru text-2xl sm:text-3xl font-bold text-white leading-snug mb-2">
+          さくたん 歌枠リスト
+        </h1>
+        <p class="text-xs sm:text-sm text-[#f3d7eb]/85 leading-relaxed mb-4">
+          さくたんが歌枠で歌った楽曲のセトリ・キー・歌唱回数を振り返れるまとめページです
+        </p>
+
+        <!-- サマリー -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 py-2.5 text-center">
+            <div class="text-[11px] text-[#f3d7eb]/70">歌枠回数</div>
+            <div id="statStreams" class="font-maru text-lg sm:text-xl font-bold text-white mt-0.5">-</div>
+          </div>
+          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 py-2.5 text-center">
+            <div class="text-[11px] text-[#f3d7eb]/70">延べ歌唱数</div>
+            <div id="statTotalSongs" class="font-maru text-lg sm:text-xl font-bold text-white mt-0.5">-</div>
+          </div>
+          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 py-2.5 text-center">
+            <div class="text-[11px] text-[#f3d7eb]/70">レパートリー</div>
+            <div id="statUniqueSongs" class="font-maru text-lg sm:text-xl font-bold text-[#f3d7eb] mt-0.5">-</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 検索＆フィルタ -->
+    <section class="glass-card rounded-2xl p-4 mb-6 space-y-3">
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-mode="streams"
+          class="tab-btn active flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer"
+        >
+          📺 配信ごとのセトリ
+        </button>
+        <button
+          type="button"
+          data-mode="ranking"
+          class="tab-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer"
+        >
+          👑 曲別 歌唱回数順
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <div class="sm:col-span-6 relative">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="曲名・アーティスト・タイアップで探す..."
+            class="w-full pl-9 pr-3 py-2 rounded-xl text-xs sm:text-sm bg-black/30 text-white placeholder-[#f3d7eb]/45 border border-white/15 focus:outline-none focus:border-[#cd87b9]"
+          />
+          <svg class="w-4 h-4 text-[#f3d7eb]/50 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z" />
+          </svg>
+        </div>
+
+        <div class="sm:col-span-3">
+          <select
+            id="genreFilter"
+            aria-label="ジャンル絞り込み"
+            class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-[#261722] text-[#f3d7eb] border border-white/15 focus:outline-none focus:border-[#cd87b9]"
+          >
+            <option value="">ジャンル：すべて</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-3">
+          <select
+            id="keyFilter"
+            aria-label="キー絞り込み"
+            class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-[#261722] text-[#f3d7eb] border border-white/15 focus:outline-none focus:border-[#cd87b9]"
+          >
+            <option value="">キー：すべて</option>
+            <option value="原曲">原曲キー</option>
+            <option value="plus">キー上げ (+)</option>
+            <option value="minus">キー下げ (-)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-[#f3d7eb]/65 px-0.5">
+        <span id="resultCountLabel">読み込み中...</span>
+        <button id="resetFilterBtn" type="button" class="text-[#cd87b9] hover:underline cursor-pointer">
+          条件をリセット
+        </button>
+      </div>
+    </section>
+
+    <!-- メイン表示エリア -->
+    <main id="mainContent" class="space-y-4">
+      <div class="space-y-4">
+        <div class="glass-card rounded-2xl p-5 animate-pulse space-y-3">
+          <div class="h-5 w-1/3 bg-white/10 rounded"></div>
+          <div class="h-4 w-2/3 bg-white/10 rounded"></div>
+          <div class="h-24 w-full bg-white/5 rounded-xl"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="mt-12 pt-6 border-t border-white/10 text-center">
+      <div class="inline-flex items-center justify-center gap-3.5 px-5 py-2.5 rounded-full bg-white/[0.04] border border-white/10">
+        <span class="text-xs sm:text-sm text-[#f3d7eb]/90 font-medium">
+          Created by <span class="font-maru font-bold text-white">はるくろ⚓️🎀🐾</span>
+        </span>
+        <a
+          href="https://x.com/harukuro_aqua"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X プロフィールへ"
+          class="w-8 h-8 rounded-full bg-[#cd87b9]/25 hover:bg-[#cd87b9]/45 text-white border border-[#cd87b9]/45 flex items-center justify-center transition"
+        >
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbw2eEQ5IkJ_AJzdYtEuM9fTrt2MmmSXp_qq6x3pRHeha4UIC4ANF73dsifwYQh0Yariiw/exec';
+
+    let ALL_STREAMS = [];
+    let currentMode = 'streams';
+
+    const mainContent = document.getElementById('mainContent');
+    const searchInput = document.getElementById('searchInput');
+    const genreFilter = document.getElementById('genreFilter');
+    const keyFilter = document.getElementById('keyFilter');
+    const resultCountLabel = document.getElementById('resultCountLabel');
+    const resetFilterBtn = document.getElementById('resetFilterBtn');
+
+    function renderKeyBadge(keyText) {
+      if (!keyText) return '';
+      let styleClass = 'bg-white/10 text-[#f3d7eb]/80 border-white/15';
+      if (keyText.includes('原曲')) {
+        styleClass = 'bg-rose-500/20 text-rose-200 border-rose-400/35';
+      } else if (keyText.startsWith('+') || keyText.startsWith('＋')) {
+        styleClass = 'bg-amber-500/20 text-amber-200 border-amber-400/35';
+      } else if (keyText.startsWith('-') || keyText.startsWith('－') || keyText.startsWith('−')) {
+        styleClass = 'bg-sky-500/20 text-sky-200 border-sky-400/35';
+      }
+      return `<span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold border ${styleClass}">${escapeHtml(keyText)}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function matchesFilter(song) {
+      const q = searchInput.value.trim().toLowerCase();
+      const g = genreFilter.value;
+      const k = keyFilter.value;
+
+      if (q) {
+        const hay = `${song.title} ${song.artist} ${song.tieup} ${song.note}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (g && song.genre !== g) return false;
+      if (k) {
+        const keyStr = song.key || '';
+        if (k === '原曲' && !keyStr.includes('原曲')) return false;
+        if (k === 'plus' && !(keyStr.startsWith('+') || keyStr.startsWith('＋'))) return false;
+        if (k === 'minus' && !(keyStr.startsWith('-') || keyStr.startsWith('－') || keyStr.startsWith('−'))) return false;
+      }
+      return true;
+    }
+
+    function render() {
+      if (currentMode === 'streams') {
+        renderStreamsView();
+      } else {
+        renderRankingView();
+      }
+    }
+
+    function renderStreamsView() {
+      const orderedStreams = [...ALL_STREAMS].reverse();
+      let matchedSongCount = 0;
+      let matchedStreamCount = 0;
+
+      const html = orderedStreams.map((stream) => {
+        const filteredSongs = stream.songs.filter(matchesFilter);
+        if (filteredSongs.length === 0) return '';
+
+        matchedStreamCount++;
+        matchedSongCount += filteredSongs.length;
+
+        const thumbHtml = stream.ytId
+          ? `
+            <a href="${escapeHtml(stream.url)}" target="_blank" rel="noopener noreferrer" class="relative shrink-0 w-full sm:w-44 aspect-video rounded-xl overflow-hidden border border-white/15 bg-black/40 group/thumb">
+              <img src="https://img.youtube.com/vi/${escapeHtml(stream.ytId)}/hqdefault.jpg" alt="${escapeHtml(stream.title)}" loading="lazy" class="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300" />
+              <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-black/75 text-[10px] text-white font-medium">YouTube ↗</span>
+            </a>
+          `
+          : '';
+
+        const songsRowsHtml = filteredSongs.map((s) => {
+          const noteBadge = s.note
+            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">${escapeHtml(s.note)}</span>`
+            : '';
+          const genreBadge = s.genre
+            ? `<span class="px-1.5 py-0.5 rounded text-[10px] bg-white/5 text-[#f3d7eb]/70 border border-white/10">${escapeHtml(s.genre)}</span>`
+            : '';
+
+          return `
+            <div class="flex items-start sm:items-center justify-between gap-3 py-2.5 px-3 rounded-xl bg-white/[0.025] hover:bg-white/[0.06] border border-white/[0.06] transition">
+              <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                <span class="shrink-0 w-6 text-right font-maru text-xs font-bold text-[#cd87b9] pt-0.5">${s.no}.</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-bold text-xs sm:text-sm text-white">${escapeHtml(s.title)}</span>
+                    ${noteBadge}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#f3d7eb]/70 mt-0.5">
+                    <span>${escapeHtml(s.artist)}</span>
+                    ${s.tieup ? `<span class="text-[#f3d7eb]/45">／ ${escapeHtml(s.tieup)}</span>` : ''}
+                    ${s.release ? `<span class="text-[#f3d7eb]/40">(${escapeHtml(s.release)})</span>` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div class="shrink-0 flex flex-col sm:flex-row items-end sm:items-center gap-1.5">
+                ${genreBadge}
+                ${renderKeyBadge(s.key)}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 pb-3.5 border-b border-white/10">
+              ${thumbHtml}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
+                    ${escapeHtml(stream.date)}
+                  </span>
+                  <span class="text-[11px] text-[#f3d7eb]/65">全 ${stream.songs.length} 曲</span>
+                </div>
+                <h2 class="font-maru text-base sm:text-lg font-bold text-white leading-snug">
+                  ${escapeHtml(stream.title)}
+                </h2>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              ${songsRowsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      resultCountLabel.textContent = `${matchedStreamCount} 回の配信・${matchedSongCount} 曲を表示中`;
+      mainContent.innerHTML = html || `<div class="glass-card rounded-2xl p-8 text-center text-sm text-[#f3d7eb]/70">条件に一致する楽曲が見つかりませんでした</div>`;
+    }
+
+    function renderRankingView() {
+      const map = new Map();
+
+      ALL_STREAMS.forEach((stream) => {
+        stream.songs.forEach((song) => {
+          if (!matchesFilter(song)) return;
+          const key = `${song.title}___${song.artist}`;
+          if (!map.has(key)) {
+            map.set(key, {
+              title: song.title,
+              artist: song.artist,
+              tieup: song.tieup,
+              keys: new Set(),
+              history: []
+            });
+          }
+          const entry = map.get(key);
+          if (song.key) entry.keys.add(song.key);
+          entry.history.push({
+            date: song.date,
+            url: song.streamUrl
+          });
+        });
+      });
+
+      const ranked = Array.from(map.values()).sort((a, b) => b.history.length - a.history.length);
+      resultCountLabel.textContent = `全 ${ranked.length} 曲（歌唱回数順）`;
+
+      const html = ranked.map((item, idx) => {
+        const rank = idx + 1;
+        const rankStyle = rank === 1
+          ? 'bg-amber-400/25 text-amber-200 border-amber-300/50'
+          : rank === 2
+          ? 'bg-slate-300/20 text-slate-200 border-slate-300/40'
+          : rank === 3
+          ? 'bg-orange-400/20 text-orange-200 border-orange-300/40'
+          : 'bg-white/5 text-[#f3d7eb]/70 border-white/10';
+
+        const keyBadges = Array.from(item.keys).map(renderKeyBadge).join(' ');
+        const datesHtml = item.history.slice().reverse().map((h) => {
+          if (h.url) {
+            return `<a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-white/5 hover:bg-[#cd87b9]/25 text-[10px] text-[#f3d7eb]/80 border border-white/10 transition">${escapeHtml(h.date)} ↗</a>`;
+          }
+          return `<span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-[#f3d7eb]/70 border border-white/10">${escapeHtml(h.date)}</span>`;
+        }).join('');
+
+        return `
+          <div class="glass-card rounded-2xl p-4 flex flex-col gap-2.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <span class="shrink-0 w-8 h-8 rounded-xl border ${rankStyle} flex items-center justify-center font-maru text-xs font-bold">
+                  ${rank}
+                </span>
+                <div class="min-w-0">
+                  <h3 class="font-maru text-sm sm:text-base font-bold text-white leading-snug">
+                    ${escapeHtml(item.title)}
+                  </h3>
+                  <p class="text-xs text-[#f3d7eb]/75 mt-0.5">
+                    ${escapeHtml(item.artist)} ${item.tieup ? `／ ${escapeHtml(item.tieup)}` : ''}
+                  </p>
+                </div>
+              </div>
+
+              <div class="shrink-0 text-right">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#cd87b9]/25 text-white border border-[#cd87b9]/45">
+                  ${item.history.length} 回
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${keyBadges}
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                ${datesHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      mainContent.innerHTML = html || `<div class="glass-card rounded-2xl p-8 text-center text-sm text-[#f3d7eb]/70">条件に一致する楽曲が見つかりませんでした</div>`;
+    }
+
+    async function init() {
+      if (!GAS_API_URL || GAS_API_URL.includes('ここにGAS')) {
+        mainContent.innerHTML = `
+          <div class="glass-card rounded-2xl p-6 text-center space-y-2 border border-amber-400/40">
+            <p class="font-maru font-bold text-amber-200">GASのウェブアプリURLが未設定です</p>
+            <p class="text-xs text-[#f3d7eb]/80">yuuki_sakuna_utawaku_list.html 内の GAS_API_URL にデプロイしたURLを貼り付けるとデータが自動表示されます。</p>
+          </div>
+        `;
+        resultCountLabel.textContent = 'URL未設定';
+        return;
+      }
+
+      try {
+        const res = await fetch(GAS_API_URL);
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+
+        ALL_STREAMS = data.streams || [];
+        document.getElementById('lastUpdatedBadge').textContent = `最終同期：${data.updatedAt || '-'}`;
+
+        let totalSongs = 0;
+        const uniqueSet = new Set();
+        const genreSet = new Set();
+
+        ALL_STREAMS.forEach((st) => {
+          st.songs.forEach((s) => {
+            totalSongs++;
+            uniqueSet.add(`${s.title}___${s.artist}`);
+            if (s.genre) genreSet.add(s.genre);
+          });
+        });
+
+        document.getElementById('statStreams').textContent = `${ALL_STREAMS.length} 回`;
+        document.getElementById('statTotalSongs').textContent = `${totalSongs} 曲`;
+        document.getElementById('statUniqueSongs').textContent = `${uniqueSet.size} 曲`;
+
+        Array.from(genreSet).sort().forEach((g) => {
+          const opt = document.createElement('option');
+          opt.value = g;
+          opt.textContent = g;
+          genreFilter.appendChild(opt);
+        });
+
+        render();
+      } catch (err) {
+        console.error(err);
+        mainContent.innerHTML = `
+          <div class="glass-card rounded-2xl p-6 text-center space-y-2 border border-rose-400/40">
+            <p class="font-maru font-bold text-rose-200">データの読み込みに失敗しました</p>
+            <p class="text-xs text-[#f3d7eb]/80">${escapeHtml(err.message)}</p>
+          </div>
+        `;
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.getAttribute('data-mode');
+        render();
+      });
+    });
+
+    searchInput.addEventListener('input', render);
+    genreFilter.addEventListener('change', render);
+    keyFilter.addEventListener('change', render);
+
+    resetFilterBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      genreFilter.value = '';
+      keyFilter.value = '';
+      render();
+    });
+
+    init();
+  </script>
+</body>
+</html>
