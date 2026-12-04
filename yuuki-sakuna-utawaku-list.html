@@ -56,7 +56,8 @@
       box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
     }
 
-    .tab-btn.active {
+    .tab-btn.active,
+    .stat-tab-btn.active {
       background: linear-gradient(135deg, #cd87b9 0%, #b1699d 100%);
       color: #fff9fc;
       border-color: rgba(255, 249, 252, 0.45);
@@ -81,7 +82,7 @@
       </a>
 
       <a
-        href="https://docs.google.com/spreadsheets/d/1-LvmD1Nv6Dl6k5awT7keQvMJEe0Qb1L-YUcNXBJ8XgM/edit"
+        href="https://docs.google.com/spreadsheets/u/0/?authuser=0&usp=sheets_web"
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb]/85 bg-white/5 hover:bg-white/15 border border-white/15 transition"
@@ -162,8 +163,59 @@
       </div>
     </header>
 
+    <!-- 年代別分布の上に配置した目立つジャンプボタン -->
+    <div class="mb-4">
+      <button
+        id="jumpToSongsBtn"
+        type="button"
+        class="w-full py-3 sm:py-3.5 px-4 rounded-2xl text-xs sm:text-base font-bold text-white bg-gradient-to-r from-[#cd87b9]/35 via-[#b1699d]/35 to-[#cd87b9]/35 hover:from-[#cd87b9]/50 hover:to-[#b1699d]/50 border border-[#cd87b9]/55 shadow-lg transition cursor-pointer flex items-center justify-center gap-2"
+      >
+        <span>↓ 曲一覧・セトリへジャンプ</span>
+      </button>
+    </div>
+
+    <!-- 年代別分布（独立ブロック） -->
+    <section class="glass-card rounded-2xl p-4 sm:p-6 mb-6 space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-maru text-base sm:text-xl font-bold text-white">📊 年代別分布</h2>
+          <p class="text-[11px] sm:text-xs text-[#f3d7eb]/70 mt-0.5">リリース年ごとの歌唱分布（タップでその年の曲に絞り込み）</p>
+        </div>
+        <button id="clearYearFilterBtn" type="button" class="hidden px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-[#cd87b9]/25 text-white border border-[#cd87b9]/45 cursor-pointer">
+          年絞り込み解除 ×
+        </button>
+      </div>
+      <div id="yearDistributionChart" class="space-y-1.5 max-h-72 overflow-y-auto pr-1">
+        <div class="text-xs text-[#f3d7eb]/60">集計を読み込み中...</div>
+      </div>
+    </section>
+
+    <!-- 年代別・アーティスト別・アニメ別ランキング -->
+    <section class="glass-card rounded-2xl p-4 sm:p-6 mb-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-maru text-base sm:text-xl font-bold text-white">🏆 集計ランキング</h2>
+        <span class="text-[11px] sm:text-xs text-[#f3d7eb]/65">項目をタップで検索・絞り込みに反映</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" data-stat-tab="year" class="stat-tab-btn active flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer">
+          年代別
+        </button>
+        <button type="button" data-stat-tab="artist" class="stat-tab-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer">
+          アーティスト別
+        </button>
+        <button type="button" data-stat-tab="anime" class="stat-tab-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer">
+          アニメ別
+        </button>
+      </div>
+
+      <div id="statRankingList" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div class="text-xs text-[#f3d7eb]/60">集計を読み込み中...</div>
+      </div>
+    </section>
+
     <!-- 検索＆フィルタ -->
-    <section class="glass-card rounded-2xl p-4 sm:p-5 mb-6 space-y-3.5">
+    <section id="songsFilterSection" class="glass-card rounded-2xl p-4 sm:p-5 mb-6 space-y-3.5 scroll-mt-4">
       <div class="flex items-center gap-2 sm:gap-3">
         <button
           type="button"
@@ -181,12 +233,23 @@
         </button>
       </div>
 
+      <!-- 年絞り込み状態バッジ -->
+      <div id="activeYearBanner" class="hidden flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#cd87b9]/20 border border-[#cd87b9]/45 text-xs sm:text-sm text-white">
+        <div class="flex items-center gap-1.5">
+          <span class="font-bold text-[#f3d7eb]">📅 選択中のリリース年：</span>
+          <span id="activeYearValue" class="font-maru font-bold text-white"></span>
+        </div>
+        <button id="inlineClearYearBtn" type="button" class="text-xs font-bold text-[#f3d7eb] hover:text-white underline cursor-pointer">
+          解除 ×
+        </button>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3">
         <div class="sm:col-span-6 relative">
           <input
             id="searchInput"
             type="search"
-            placeholder="曲名・アーティスト・タイアップで探す..."
+            placeholder="曲名・アーティスト・タイアップ・年で探す..."
             class="w-full pl-9 sm:pl-10 pr-3 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm bg-black/30 text-white placeholder-[#f3d7eb]/45 border border-white/15 focus:outline-none focus:border-[#cd87b9]"
           />
           <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#f3d7eb]/50 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -267,6 +330,8 @@
 
     let ALL_STREAMS = [];
     let currentMode = 'streams';
+    let currentStatTab = 'year';
+    let selectedYearFilter = '';
 
     const mainContent = document.getElementById('mainContent');
     const searchInput = document.getElementById('searchInput');
@@ -274,6 +339,14 @@
     const keyFilter = document.getElementById('keyFilter');
     const resultCountLabel = document.getElementById('resultCountLabel');
     const resetFilterBtn = document.getElementById('resetFilterBtn');
+    const clearYearFilterBtn = document.getElementById('clearYearFilterBtn');
+    const activeYearBanner = document.getElementById('activeYearBanner');
+    const activeYearValue = document.getElementById('activeYearValue');
+    const inlineClearYearBtn = document.getElementById('inlineClearYearBtn');
+    const yearDistributionChart = document.getElementById('yearDistributionChart');
+    const statRankingList = document.getElementById('statRankingList');
+    const jumpToSongsBtn = document.getElementById('jumpToSongsBtn');
+    const songsFilterSection = document.getElementById('songsFilterSection');
 
     function renderKeyBadge(keyText) {
       if (!keyText) return '';
@@ -296,13 +369,40 @@
         .replace(/"/g, '&quot;');
     }
 
+    function normalizeYear(releaseStr) {
+      const m = String(releaseStr || '').match(/(19\d{2}|20\d{2})/);
+      return m ? m[1] : '';
+    }
+
+    function updateActiveYearUi() {
+      const hasYear = Boolean(selectedYearFilter);
+      clearYearFilterBtn.classList.toggle('hidden', !hasYear);
+      activeYearBanner.classList.toggle('hidden', !hasYear);
+      activeYearBanner.classList.toggle('flex', hasYear);
+
+      if (hasYear) {
+        clearYearFilterBtn.textContent = `${selectedYearFilter}年 絞り込み解除 ×`;
+        activeYearValue.textContent = `${selectedYearFilter}年`;
+      }
+    }
+
+    function clearYearFilter() {
+      selectedYearFilter = '';
+      renderAll();
+    }
+
     function matchesFilter(song) {
       const q = searchInput.value.trim().toLowerCase();
       const g = genreFilter.value;
       const k = keyFilter.value;
 
+      if (selectedYearFilter) {
+        const y = normalizeYear(song.release);
+        if (y !== selectedYearFilter) return false;
+      }
+
       if (q) {
-        const hay = `${song.title} ${song.artist} ${song.tieup} ${song.note}`.toLowerCase();
+        const hay = `${song.title} ${song.artist} ${song.tieup} ${song.release} ${song.note}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       if (g && song.genre !== g) return false;
@@ -315,12 +415,149 @@
       return true;
     }
 
+    function getAllSongs() {
+      const list = [];
+      ALL_STREAMS.forEach((st) => {
+        st.songs.forEach((s) => list.push(s));
+      });
+      return list;
+    }
+
+    function renderYearDistribution() {
+      const songs = getAllSongs();
+      const yearMap = new Map();
+
+      songs.forEach((s) => {
+        const y = normalizeYear(s.release);
+        if (!y) return;
+        yearMap.set(y, (yearMap.get(y) || 0) + 1);
+      });
+
+      const entries = Array.from(yearMap.entries()).sort((a, b) => Number(b[0]) - Number(a[0]));
+      if (entries.length === 0) {
+        yearDistributionChart.innerHTML = `<div class="text-xs text-[#f3d7eb]/60">リリース年データがありません</div>`;
+        return;
+      }
+
+      const maxCount = Math.max(...entries.map(([, count]) => count), 1);
+
+      yearDistributionChart.innerHTML = entries.map(([year, count]) => {
+        const widthPct = Math.max(8, Math.round((count / maxCount) * 100));
+        const isSelected = selectedYearFilter === year;
+        const barColor = isSelected
+          ? 'bg-gradient-to-r from-[#f3d7eb] to-[#cd87b9]'
+          : 'bg-gradient-to-r from-[#cd87b9]/75 to-[#9e588a]/85 group-hover:from-[#cd87b9] group-hover:to-[#b1699d]';
+
+        return `
+          <button
+            type="button"
+            data-year="${escapeHtml(year)}"
+            class="year-bar-btn group w-full flex items-center gap-2.5 text-left py-1 px-2 rounded-lg hover:bg-white/[0.05] transition cursor-pointer ${isSelected ? 'bg-[#cd87b9]/15 ring-1 ring-[#cd87b9]/50' : ''}"
+          >
+            <span class="shrink-0 w-12 text-xs sm:text-sm font-bold text-[#f3d7eb]">${escapeHtml(year)}年</span>
+            <div class="flex-1 h-4 sm:h-5 rounded-md bg-black/30 overflow-hidden border border-white/10">
+              <div class="h-full ${barColor} transition-all duration-300" style="width: ${widthPct}%"></div>
+            </div>
+            <span class="shrink-0 w-9 text-right text-xs sm:text-sm font-bold text-white">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.year-bar-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const clickedYear = btn.getAttribute('data-year');
+          selectedYearFilter = selectedYearFilter === clickedYear ? '' : clickedYear;
+          renderAll();
+        });
+      });
+    }
+
+    function renderStatRanking() {
+      const songs = getAllSongs();
+      const map = new Map();
+
+      songs.forEach((s) => {
+        let label = '';
+        if (currentStatTab === 'year') {
+          const y = normalizeYear(s.release);
+          if (!y) return;
+          label = `${y}年`;
+        } else if (currentStatTab === 'artist') {
+          if (!s.artist) return;
+          label = s.artist;
+        } else if (currentStatTab === 'anime') {
+          if (!s.tieup || s.tieup.toUpperCase() === 'VOCALOID') return;
+          label = s.tieup;
+        }
+        map.set(label, (map.get(label) || 0) + 1);
+      });
+
+      const ranked = Array.from(map.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 12);
+
+      if (ranked.length === 0) {
+        statRankingList.innerHTML = `<div class="text-xs text-[#f3d7eb]/60">表示できるランキングデータがありません</div>`;
+        return;
+      }
+
+      statRankingList.innerHTML = ranked.map(([label, count], idx) => {
+        const rank = idx + 1;
+        const badgeStyle = rank === 1
+          ? 'bg-amber-400/25 text-amber-200 border-amber-300/50'
+          : rank === 2
+          ? 'bg-slate-300/20 text-slate-200 border-slate-300/40'
+          : rank === 3
+          ? 'bg-orange-400/20 text-orange-200 border-orange-300/40'
+          : 'bg-white/5 text-[#f3d7eb]/70 border-white/10';
+
+        return `
+          <button
+            type="button"
+            data-stat-label="${escapeHtml(label)}"
+            class="stat-item-btn flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="shrink-0 w-6 h-6 rounded-lg border ${badgeStyle} flex items-center justify-center text-[11px] font-bold">
+                ${rank}
+              </span>
+              <span class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(label)}</span>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#cd87b9]/20 text-[#f3d7eb] border border-[#cd87b9]/35">
+              ${count} 曲
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.stat-item-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-stat-label') || '';
+          if (currentStatTab === 'year') {
+            const y = normalizeYear(val);
+            selectedYearFilter = y;
+          } else {
+            searchInput.value = val;
+          }
+          renderAll();
+          songsFilterSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
     function render() {
       if (currentMode === 'streams') {
         renderStreamsView();
       } else {
         renderRankingView();
       }
+    }
+
+    function renderAll() {
+      updateActiveYearUi();
+      renderYearDistribution();
+      renderStatRanking();
+      render();
     }
 
     function renderStreamsView() {
@@ -522,7 +759,7 @@
           genreFilter.appendChild(opt);
         });
 
-        render();
+        renderAll();
       } catch (err) {
         console.error(err);
         mainContent.innerHTML = `
@@ -534,6 +771,10 @@
       }
     }
 
+    jumpToSongsBtn.addEventListener('click', () => {
+      songsFilterSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
@@ -543,15 +784,28 @@
       });
     });
 
+    document.querySelectorAll('.stat-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.stat-tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentStatTab = btn.getAttribute('data-stat-tab');
+        renderStatRanking();
+      });
+    });
+
     searchInput.addEventListener('input', render);
     genreFilter.addEventListener('change', render);
     keyFilter.addEventListener('change', render);
+
+    clearYearFilterBtn.addEventListener('click', clearYearFilter);
+    inlineClearYearBtn.addEventListener('click', clearYearFilter);
 
     resetFilterBtn.addEventListener('click', () => {
       searchInput.value = '';
       genreFilter.value = '';
       keyFilter.value = '';
-      render();
+      selectedYearFilter = '';
+      renderAll();
     });
 
     init();
