@@ -7,18 +7,30 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+
     gtag('config', 'G-6HCDZB19E9');
   </script>
-
+  
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>さくたん 歌枠リスト 🎀🐾｜結城さくな 応援・制作物まとめ</title>
-  <meta name="description" content="結城さくな（さくたん）が歌枠で歌った楽曲・セトリ・キー・歌唱回数をまとめた非公式ファンアーカイブ" />
+  <!-- ★編集箇所：ブラウザタブに表示されるページタイトル -->
+  <title>結城さくな 応援・制作物まとめ 🎀🐾</title>
+  <meta name="description" content="さくたんの推し活を通して自身が制作したものをまとめてます" />
+
+  <!-- ★編集箇所：OGP設定（公開後に og:url と og:image をフルURLに書き換えるとSNSで画像が表示されます） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="結城さくな 応援・制作物まとめ 🎀🐾" />
+  <meta property="og:description" content="さくたんの推し活を通して自身が制作したものをまとめてます" />
+  <meta property="og:image" content="https://harukuro-aqua.github.io/sakuna-portal/ogp.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="結城さくな 応援・制作物まとめ 🎀🐾" />
+  <meta name="twitter:description" content="さくたんの推し活を通して自身が制作したものをまとめてます" />
+  <meta name="twitter:image" content="https://harukuro-aqua.github.io/sakuna-portal/ogp.jpg" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: 柔らかく読みやすい丸ゴシック＆サンセリフ -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
@@ -30,6 +42,15 @@
           fontFamily: {
             sans: ['"Noto Sans JP"', 'sans-serif'],
             maru: ['"Zen Maru Gothic"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            dusty: {
+              light: '#f3d7eb',
+              base: '#cd87b9',
+              deep: '#9e588a',
+              plum: '#261722',
+              dark: '#190f16',
+            }
           }
         }
       }
@@ -37,6 +58,7 @@
   </script>
 
   <style>
+    /* ベース背景とガラスモーフィズム質感 */
     body {
       background-color: #190f16;
       background-image:
@@ -54,748 +76,764 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(243, 215, 235, 0.16);
       box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  background-color 0.22s ease,
+                  box-shadow 0.22s ease;
     }
 
-    .tab-btn.active,
-    .stat-tab-btn.active {
+    .glass-card:hover {
+      transform: translateY(-3px);
+      background: rgba(62, 37, 54, 0.80);
+      border-color: rgba(205, 135, 185, 0.55);
+      box-shadow: 0 14px 34px -8px rgba(205, 135, 185, 0.22);
+    }
+
+    .glass-card:active {
+      transform: translateY(0px) scale(0.992);
+    }
+
+    /* フィルタボタンのアクティブ状態 */
+    .filter-btn.active {
       background: linear-gradient(135deg, #cd87b9 0%, #b1699d 100%);
       color: #fff9fc;
       border-color: rgba(255, 249, 252, 0.45);
       box-shadow: 0 4px 14px rgba(205, 135, 185, 0.35);
     }
+
+    /* 横スクロールバー非表示 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#cd87b9] selection:text-white">
 
-  <div class="max-w-[760px] sm:max-w-[920px] mx-auto px-4 sm:px-8 py-7 sm:py-10">
+  <!-- メインコンテナ（スマホ約680px / PC約920px） -->
+  <div class="max-w-[680px] sm:max-w-[920px] mx-auto px-4 sm:px-8 py-8 sm:py-12">
 
-    <!-- 上部ナビゲーション -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-      <a
-        href="index.html"
-        class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-[#f3d7eb] bg-white/5 hover:bg-white/15 border border-white/15 transition"
-      >
-        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#cd87b9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
-        <span>結城さくな 応援・制作物まとめ 🎀🐾 に戻る</span>
-      </a>
-    </div>
-
-    <!-- ヘッダー -->
-    <header class="relative rounded-3xl p-6 sm:p-8 mb-6 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-2xl">
+    <!-- =========================================================
+         ヘッダーセクション（推し・制作物まとめが主役）
+         ========================================================= -->
+    <header class="relative rounded-3xl p-6 sm:p-8 mb-7 overflow-hidden border border-[#f3d7eb]/20 bg-gradient-to-br from-[#3d2335]/90 via-[#2a1824]/88 to-[#1f111b]/92 shadow-2xl">
+      <!-- 装飾オーブ -->
       <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#cd87b9]/20 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-14 -left-10 w-40 h-40 rounded-full bg-[#9e588a]/25 blur-2xl"></div>
 
       <div class="relative z-10">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
-            <span>🎤🎀🐾</span>
-            <span>結城さくな 非公式ファンアーカイブ</span>
+        <!-- 上部バッジ & URLコピー -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <!-- ★編集箇所：ヘッダー上部バッジ -->
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40 backdrop-blur-sm">
+            <span>🎀🐾</span>
+            <span>Yuuki Sakuna Fan Portal</span>
           </span>
-          <span id="lastUpdatedBadge" class="text-[11px] sm:text-xs text-[#f3d7eb]/65">
-            読み込み中...
-          </span>
+
+          <button
+            id="copyUrlBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[#f3d7eb] bg-black/25 hover:bg-white/15 border border-white/15 backdrop-blur-sm transition active:scale-95 cursor-pointer"
+            title="このページのURLをコピー"
+          >
+            <svg class="w-3.5 h-3.5 text-[#cd87b9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>URLをコピー</span>
+          </button>
         </div>
 
-        <h1 class="font-maru text-2xl sm:text-4xl font-bold text-white leading-snug mb-2">
-          さくたん 歌枠リスト
+<!-- ★編集箇所：メインタイトル -->
+        <h1 class="font-maru text-2xl sm:text-4xl font-bold tracking-tight text-white leading-snug mb-2.5 drop-shadow">
+          結城さくな<br class="sm:hidden" /> 応援・制作物まとめ 🎀🐾
         </h1>
-        <p class="text-xs sm:text-base text-[#f3d7eb]/90 leading-relaxed mb-3">
-          個人勢VTuber「結城さくな」さん（さくたん）が歌枠で歌った楽曲のセトリ・キー・歌唱回数を振り返れるファンまとめページです。ここからさくたんの歌声や活動に興味を持ってもらえたら嬉しいです！
+
+        <!-- ★編集箇所：サブ説明文 -->
+        <p class="text-sm sm:text-base text-[#f3d7eb]/90 leading-relaxed mb-5 drop-shadow-sm">
+          さくたんの推し活を通して自身が制作したものをまとめてます
         </p>
 
-        <!-- 結城さくな 公式リンク -->
-        <div class="flex flex-wrap items-center gap-2 mb-5">
-          <span class="text-[11px] sm:text-xs text-[#f3d7eb]/70 font-medium mr-1">結城さくな 公式：</span>
-          <a
-            href="https://yuuki-sakuna.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-[#cd87b9]/25 hover:bg-[#cd87b9]/40 text-white border border-[#cd87b9]/45 transition"
-          >
-            <span>オフィシャルサイト ↗</span>
-          </a>
-          <a
-            href="https://www.youtube.com/@%E7%B5%90%E5%9F%8E%E3%81%95%E3%81%8F%E3%81%AA"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition"
-          >
-            <span>YouTube ↗</span>
-          </a>
-          <a
-            href="https://x.com/yuki_sakuna"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white/10 hover:bg-white/20 text-[#f3d7eb] border border-white/15 transition"
-          >
-            <span>X (@yuki_sakuna) ↗</span>
-          </a>
-        </div>
-
-        <!-- サマリー -->
-        <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
-          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 sm:px-4 py-2.5 sm:py-3.5 text-center">
-            <div class="text-[11px] sm:text-xs text-[#f3d7eb]/70">歌枠回数</div>
-            <div id="statStreams" class="font-maru text-lg sm:text-2xl font-bold text-white mt-0.5">-</div>
-          </div>
-          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 sm:px-4 py-2.5 sm:py-3.5 text-center">
-            <div class="text-[11px] sm:text-xs text-[#f3d7eb]/70">延べ歌唱数</div>
-            <div id="statTotalSongs" class="font-maru text-lg sm:text-2xl font-bold text-white mt-0.5">-</div>
-          </div>
-          <div class="rounded-2xl bg-black/25 border border-white/10 px-3 sm:px-4 py-2.5 sm:py-3.5 text-center">
-            <div class="text-[11px] sm:text-xs text-[#f3d7eb]/70">レパートリー</div>
-            <div id="statUniqueSongs" class="font-maru text-lg sm:text-2xl font-bold text-[#f3d7eb] mt-0.5">-</div>
-          </div>
+        <!-- ★編集箇所：ハッシュタグピル -->
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#cd87b9]/20 text-[#f3d7eb] border border-[#cd87b9]/30 backdrop-blur-sm">
+            #結城さくな
+          </span>
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#cd87b9]/20 text-[#f3d7eb] border border-[#cd87b9]/30 backdrop-blur-sm">
+            #さくなだふぁみりあ
+          </span>
         </div>
       </div>
     </header>
 
-    <!-- 年代別分布の上に配置した目立つジャンプボタン -->
-    <div class="mb-4">
+    <!-- =========================================================
+         カテゴリ切り替えフィルタ
+         ========================================================= -->
+    <nav aria-label="カテゴリ絞り込み" class="flex items-center gap-2 overflow-x-auto pb-2 mb-6 no-scrollbar">
       <button
-        id="jumpToSongsBtn"
         type="button"
-        class="w-full py-3 sm:py-3.5 px-4 rounded-2xl text-xs sm:text-base font-bold text-white bg-gradient-to-r from-[#cd87b9]/35 via-[#b1699d]/35 to-[#cd87b9]/35 hover:from-[#cd87b9]/50 hover:to-[#b1699d]/50 border border-[#cd87b9]/55 shadow-lg transition cursor-pointer flex items-center justify-center gap-2"
+        data-filter="all"
+        class="filter-btn active shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/15 bg-white/5 text-[#f3d7eb] hover:bg-white/10 transition cursor-pointer"
       >
-        <span>↓ 曲一覧・セトリへジャンプ</span>
+        すべて表示 (8)
       </button>
-    </div>
+      <button
+        type="button"
+        data-filter="archive"
+        class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/15 bg-white/5 text-[#f3d7eb] hover:bg-white/10 transition cursor-pointer"
+      >
+        リスト・再生リスト (2)
+      </button>
+      <button
+        type="button"
+        data-filter="lyrics"
+        class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/15 bg-white/5 text-[#f3d7eb] hover:bg-white/10 transition cursor-pointer"
+      >
+        歌詞カード (3)
+      </button>
+      <button
+        type="button"
+        data-filter="map"
+        class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/15 bg-white/5 text-[#f3d7eb] hover:bg-white/10 transition cursor-pointer"
+      >
+        取扱店舗マップ (3)
+      </button>
+    </nav>
 
-    <!-- 年代別分布（独立ブロック） -->
-    <section class="glass-card rounded-2xl p-4 sm:p-6 mb-6 space-y-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="font-maru text-base sm:text-xl font-bold text-white">📊 年代別分布</h2>
-          <p class="text-[11px] sm:text-xs text-[#f3d7eb]/70 mt-0.5">リリース年ごとの歌唱分布（タップでその年の曲に絞り込み）</p>
-        </div>
-        <button id="clearYearFilterBtn" type="button" class="hidden px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-[#cd87b9]/25 text-white border border-[#cd87b9]/45 cursor-pointer">
-          年絞り込み解除 ×
-        </button>
-      </div>
-      <div id="yearDistributionChart" class="space-y-1.5 max-h-72 overflow-y-auto pr-1">
-        <div class="text-xs text-[#f3d7eb]/60">集計を読み込み中...</div>
-      </div>
-    </section>
+    <!-- =========================================================
+         メインコンテンツ一覧
+         ========================================================= -->
+    <main class="space-y-8">
 
-    <!-- 年代別・アーティスト別・アニメ別ランキング -->
-    <section class="glass-card rounded-2xl p-4 sm:p-6 mb-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-maru text-base sm:text-xl font-bold text-white">🏆 集計ランキング</h2>
-        <span class="text-[11px] sm:text-xs text-[#f3d7eb]/65">スクロールで全件閲覧・タップで絞り込み</span>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button type="button" data-stat-tab="year" class="stat-tab-btn active flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer">
-          年代別
-        </button>
-        <button type="button" data-stat-tab="artist" class="stat-tab-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer">
-          アーティスト別
-        </button>
-        <button type="button" data-stat-tab="anime" class="stat-tab-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer">
-          アニメ別
-        </button>
-      </div>
-
-      <div id="statRankingList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1">
-        <div class="text-xs text-[#f3d7eb]/60">集計を読み込み中...</div>
-      </div>
-    </section>
-
-    <!-- 検索＆フィルタ -->
-    <section id="songsFilterSection" class="glass-card rounded-2xl p-4 sm:p-5 mb-6 space-y-3.5 scroll-mt-4">
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button
-          type="button"
-          data-mode="streams"
-          class="tab-btn active flex-1 py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-base font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer"
-        >
-          📺 配信ごとのセトリ
-        </button>
-        <button
-          type="button"
-          data-mode="ranking"
-          class="tab-btn flex-1 py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-base font-bold border border-white/15 bg-white/5 text-[#f3d7eb] transition cursor-pointer"
-        >
-          👑 曲別 歌唱回数順
-        </button>
-      </div>
-
-      <!-- 年絞り込み状態バッジ -->
-      <div id="activeYearBanner" class="hidden flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#cd87b9]/20 border border-[#cd87b9]/45 text-xs sm:text-sm text-white">
-        <div class="flex items-center gap-1.5">
-          <span class="font-bold text-[#f3d7eb]">📅 選択中のリリース年：</span>
-          <span id="activeYearValue" class="font-maru font-bold text-white"></span>
-        </div>
-        <button id="inlineClearYearBtn" type="button" class="text-xs font-bold text-[#f3d7eb] hover:text-white underline cursor-pointer">
-          解除 ×
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3">
-        <div class="sm:col-span-6 relative">
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="曲名・アーティスト・タイアップ・年で探す..."
-            class="w-full pl-9 sm:pl-10 pr-3 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm bg-black/30 text-white placeholder-[#f3d7eb]/45 border border-white/15 focus:outline-none focus:border-[#cd87b9]"
-          />
-          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#f3d7eb]/50 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z" />
-          </svg>
+      <!-- =======================================================
+           セクション1: 制作リスト・再生リスト
+           ======================================================= -->
+      <section data-section="archive" class="content-section">
+        <div class="flex items-center justify-between mb-3.5 px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#f3d7eb] to-[#cd87b9]"></span>
+            <!-- ★編集箇所：セクション1見出し -->
+            <h2 class="font-maru text-lg sm:text-xl font-bold text-white">
+              制作リスト
+            </h2>
+          </div>
+          <span class="text-xs text-[#f3d7eb]/60">Lists &amp; Playlists</span>
         </div>
 
-        <div class="sm:col-span-3">
-          <select
-            id="genreFilter"
-            aria-label="ジャンル絞り込み"
-            class="w-full px-3 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm bg-[#261722] text-[#f3d7eb] border border-white/15 focus:outline-none focus:border-[#cd87b9]"
+        <div class="grid grid-cols-1 gap-4">
+
+          <!-- 【カード1】歌枠リスト -->
+          <a
+            href="yuuki-sakuna-utawaku-list.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card group overflow-hidden rounded-2xl flex flex-col sm:flex-row"
           >
-            <option value="">ジャンル：すべて</option>
-          </select>
-        </div>
+            <div class="relative w-full sm:w-56 shrink-0 overflow-hidden bg-[#261722] border-b sm:border-b-0 sm:border-r border-white/10 flex items-center justify-center py-2 sm:py-0">
+              <img
+                src="list-uta.png"
+                alt="さくたん 歌枠リスト プレビュー"
+                loading="lazy"
+                class="max-h-28 sm:max-h-none w-auto sm:w-full h-auto object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
 
-        <div class="sm:col-span-3">
-          <select
-            id="keyFilter"
-            aria-label="キー絞り込み"
-            class="w-full px-3 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm bg-[#261722] text-[#f3d7eb] border border-white/15 focus:outline-none focus:border-[#cd87b9]"
+            <div class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-center">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
+                  歌枠リスト
+                </span>
+                <span class="text-[#f3d7eb]/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="font-maru text-base sm:text-xl font-bold text-white group-hover:text-[#f3d7eb] transition-colors">
+                さくたん 歌枠リスト
+              </h3>
+              <p class="text-xs sm:text-sm text-[#f3d7eb]/80 mt-1 leading-relaxed">
+                さくたんの歌枠セトリ・キー・歌唱回数や、年代・アーティスト・シリーズ別の集計を見れる非公式ファンアーカイブ
+              </p>
+            </div>
+          </a>
+
+          <!-- 【カード2】コラボ関連 再生リスト -->
+          <a
+            href="https://youtube.com/playlist?list=PLQZGFns86KzU&si=H2MnaeCDS503-Nox"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card group overflow-hidden rounded-2xl flex flex-col sm:flex-row"
           >
-            <option value="">キー：すべて</option>
-            <option value="原曲">原曲キー</option>
-            <option value="plus">キー上げ (+)</option>
-            <option value="minus">キー下げ (-)</option>
-          </select>
-        </div>
-      </div>
+            <div class="relative w-full sm:w-56 shrink-0 overflow-hidden bg-[#261722] border-b sm:border-b-0 sm:border-r border-white/10 flex items-center justify-center py-2 sm:py-0">
+              <img
+                src="list-collab.jpg"
+                alt="さくたん コラボ関連 再生リスト プレビュー"
+                loading="lazy"
+                class="max-h-28 sm:max-h-none w-auto sm:w-full h-auto object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
 
-      <div class="flex items-center justify-between text-[11px] sm:text-xs text-[#f3d7eb]/65 px-0.5">
-        <span id="resultCountLabel">読み込み中...</span>
-        <button id="resetFilterBtn" type="button" class="text-[#cd87b9] hover:underline cursor-pointer">
-          条件をリセット
-        </button>
-      </div>
-    </section>
+            <div class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-center">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-rose-500/20 text-rose-200 border border-rose-400/30">
+                  YouTube再生リスト
+                </span>
+                <span class="text-[#f3d7eb]/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </span>
+              </div>
 
-    <!-- メイン表示エリア -->
-    <main id="mainContent" class="space-y-4 sm:space-y-5">
-      <div class="space-y-4">
-        <div class="glass-card rounded-2xl p-5 animate-pulse space-y-3">
-          <div class="h-5 w-1/3 bg-white/10 rounded"></div>
-          <div class="h-4 w-2/3 bg-white/10 rounded"></div>
-          <div class="h-24 w-full bg-white/5 rounded-xl"></div>
+              <h3 class="font-maru text-base sm:text-xl font-bold text-white group-hover:text-[#f3d7eb] transition-colors">
+                さくたん コラボ関連 再生リスト
+              </h3>
+              <p class="text-xs sm:text-sm text-[#f3d7eb]/80 mt-1 leading-relaxed">
+                さくたんのコラボ配信・コラボ動画・ゲスト出演など他の方と交流したものをまとめたYouTube再生リスト
+              </p>
+            </div>
+          </a>
+
         </div>
-      </div>
+      </section>
+
+      <!-- =======================================================
+           セクション2: オリジナル楽曲 歌詞カード
+           （上：歌詞カード拡大表示 / 下：小さいMVサムネ付きYouTubeリンク）
+           ======================================================= -->
+      <section data-section="lyrics" class="content-section">
+        <div class="flex items-center justify-between mb-1.5 px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#f3d7eb] to-[#cd87b9]"></span>
+            <!-- ★編集箇所：歌詞カードセクション見出し -->
+            <h2 class="font-maru text-lg sm:text-xl font-bold text-white">
+              オリジナル楽曲 歌詞カード
+            </h2>
+          </div>
+          <span class="text-xs text-[#f3d7eb]/60">Lyrics Cards</span>
+        </div>
+        <p class="text-xs text-[#f3d7eb]/70 mb-3.5 px-1">
+          ※カードをタップすると歌詞を拡大表示、下のバーからYouTubeへ移動できます
+        </p>
+
+        <!-- JavaScriptでLYRICS_SONGS配列から自動描画 -->
+        <div id="lyricsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- =======================================================
+           セクション3: グッズ・コラボ 取扱店舗マップ
+           ======================================================= -->
+      <section data-section="map" class="content-section">
+        <div class="flex items-center justify-between mb-1.5 px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#f3d7eb] to-[#cd87b9]"></span>
+            <h2 class="font-maru text-lg sm:text-xl font-bold text-white">
+              グッズ・コラボ 取扱店舗マップ
+            </h2>
+          </div>
+          <span class="text-xs text-[#f3d7eb]/60">Google My Maps</span>
+        </div>
+        <p class="text-xs text-[#f3d7eb]/70 mb-3.5 px-1">
+          ※Google マイマップで作成した取扱店舗のまとめ地図
+        </p>
+
+        <div class="grid grid-cols-1 gap-4">
+
+          <!-- 【カード3】タイトーくじ -->
+          <a
+            href="https://www.google.com/maps/d/viewer?mid=1NAgt4WebJqhQp3cOD_zWmfYmJYwN3EA&ll=35.784247298505754,136.63394789999998&z=4"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card group overflow-hidden rounded-2xl flex flex-col sm:flex-row"
+          >
+            <div class="relative w-full sm:w-56 shrink-0 overflow-hidden bg-[#261722] border-b sm:border-b-0 sm:border-r border-white/10 flex items-center justify-center py-2 sm:py-0">
+              <img
+                src="map-taito.jpg"
+                alt="さくなのちぇんじざこすちゅ～む！（タイトーくじ）マッププレビュー"
+                loading="lazy"
+                class="max-h-28 sm:max-h-none w-auto sm:w-full h-auto object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            <div class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-center">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>取扱店舗マップ</span>
+                </span>
+
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-medium text-[#f3d7eb]/80 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">
+                    2026/11〜
+                  </span>
+                  <span class="text-[#f3d7eb]/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <h3 class="font-maru text-base sm:text-lg font-bold text-white group-hover:text-[#f3d7eb] transition-colors leading-snug">
+                さくなのちぇんじざこすちゅ～む！（タイトーくじ）
+              </h3>
+              <p class="text-xs sm:text-sm text-[#f3d7eb]/75 mt-1">
+                全国のミニストップ、ホビーショップ、書店などの対象店舗
+              </p>
+            </div>
+          </a>
+
+          <!-- 【カード4】SAO×結城さくな コラボグッズ -->
+          <a
+            href="https://www.google.com/maps/d/viewer?mid=1DVEL0IQlp9WIv0lbivmjWzQwjzDKeZY"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card group overflow-hidden rounded-2xl flex flex-col sm:flex-row"
+          >
+            <div class="relative w-full sm:w-56 shrink-0 overflow-hidden bg-[#261722] border-b sm:border-b-0 sm:border-r border-white/10 flex items-center justify-center py-2 sm:py-0">
+              <img
+                src="map-sao.jpg"
+                alt="ソードアート・オンライン×結城さくな コラボグッズ マッププレビュー"
+                loading="lazy"
+                class="max-h-28 sm:max-h-none w-auto sm:w-full h-auto object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            <div class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-center">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>取扱店舗マップ</span>
+                </span>
+
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-medium text-[#f3d7eb]/80 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">
+                    2026/8/13～
+                  </span>
+                  <span class="text-[#f3d7eb]/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <h3 class="font-maru text-base sm:text-lg font-bold text-white group-hover:text-[#f3d7eb] transition-colors leading-snug">
+                ソードアート・オンライン×結城さくな コラボグッズ
+              </h3>
+              <p class="text-xs sm:text-sm text-[#f3d7eb]/75 mt-1">
+                全国のファミリーマート（一部店舗）
+              </p>
+            </div>
+          </a>
+
+          <!-- 【カード5】職業体験オリジナルグッズ -->
+          <a
+            href="https://www.google.com/maps/d/viewer?mid=1oiPQojCV2tsS9tWKVuhMgxhV34W2OKg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card group overflow-hidden rounded-2xl flex flex-col sm:flex-row"
+          >
+            <div class="relative w-full sm:w-56 shrink-0 overflow-hidden bg-[#261722] border-b sm:border-b-0 sm:border-r border-white/10 flex items-center justify-center py-2 sm:py-0">
+              <img
+                src="map-job.jpg"
+                alt="職業体験オリジナルグッズ マッププレビュー"
+                loading="lazy"
+                class="max-h-28 sm:max-h-none w-auto sm:w-full h-auto object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            <div class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-center">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>取扱店舗マップ</span>
+                </span>
+
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-medium text-[#f3d7eb]/80 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">
+                    2026/6/16～
+                  </span>
+                  <span class="text-[#f3d7eb]/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <h3 class="font-maru text-base sm:text-lg font-bold text-white group-hover:text-[#f3d7eb] transition-colors leading-snug">
+                職業体験オリジナルグッズ
+              </h3>
+              <p class="text-xs sm:text-sm text-[#f3d7eb]/75 mt-1">
+                全国のコンビニエンスストア（セブンイレブン、ミニストップ、デイリーヤマザキ、セイコーマート 一部店舗）
+              </p>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
     </main>
 
-    <!-- フッター（クレジット・注記） -->
-    <footer class="mt-12 pt-6 border-t border-white/10 text-center space-y-3">
-      <div class="glass-card rounded-2xl px-4 sm:px-6 py-4 inline-block text-left max-w-full">
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#f3d7eb]">
-          <div>
-            <span class="text-[#f3d7eb]/65">制作・運営：</span>
-            <a href="https://x.com/harukuro_aqua" target="_blank" rel="noopener noreferrer" class="font-maru font-bold text-white hover:text-[#f3d7eb] underline decoration-[#cd87b9]/60">
-              はるくろ⚓️🎀🐾 ↗
-            </a>
-          </div>
-          <div>
-            <span class="text-[#f3d7eb]/65">キー情報提供：</span>
-            <a href="https://x.com/Manato_476797" target="_blank" rel="noopener noreferrer" class="font-maru font-bold text-white hover:text-[#f3d7eb] underline decoration-[#cd87b9]/60">
-              まなと⚓️🎀🐾 ↗
-            </a>
-          </div>
-        </div>
-        <p class="text-[11px] sm:text-xs text-[#f3d7eb]/65 leading-relaxed mt-2.5">
-          ※本ページはファンが独自に集計・制作する非公式アーカイブであり、結城さくなさんご本人および公式運営とは一切関係ありません。ぜひ一緒にさくたんの活動を応援していきましょう！
-        </p>
+    <!-- =========================================================
+         フッターセクション（運営者表記＆Xロゴアイコンのみ）
+         ========================================================= -->
+    <footer class="mt-12 pt-6 border-t border-white/10 text-center">
+      <div class="inline-flex items-center justify-center gap-3.5 px-5 py-2.5 rounded-full bg-white/[0.04] border border-white/10">
+        <span class="text-xs sm:text-sm text-[#f3d7eb]/90 font-medium">
+          Created by <span class="font-maru font-bold text-white">はるくろ⚓️🎀🐾</span>
+        </span>
+
+        <a
+          href="https://x.com/harukuro_aqua"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X プロフィールへ"
+          title="X (@harukuro_aqua)"
+          class="w-8 h-8 rounded-full bg-[#cd87b9]/25 hover:bg-[#cd87b9]/45 text-white border border-[#cd87b9]/45 flex items-center justify-center transition active:scale-95"
+        >
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+        </a>
       </div>
+
+      <p class="mt-4 text-[11px] text-[#f3d7eb]/45 leading-relaxed">
+        ※本ページはファン個人による非公式の制作物まとめです。各リンクは新しいタブで開きます。
+      </p>
     </footer>
 
   </div>
 
+  <!-- =========================================================
+       歌詞カード拡大表示ライトボックス（モーダル）
+       ========================================================= -->
+  <div
+    id="lyricsLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex flex-col"
+  >
+    <div class="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#190f16]/90 border-b border-white/10">
+      <div class="min-w-0">
+        <h3 id="lightboxTitle" class="font-maru text-sm sm:text-base font-bold text-white truncate"></h3>
+        <p id="lightboxMeta" class="text-[11px] text-[#f3d7eb]/70 truncate"></p>
+      </div>
+
+      <div class="shrink-0 flex items-center gap-2">
+        <button
+          id="lightboxZoomBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#cd87b9]/25 hover:bg-[#cd87b9]/45 text-[#f3d7eb] border border-[#cd87b9]/40 transition cursor-pointer"
+        >
+          🔍 拡大切替
+        </button>
+        <button
+          id="lightboxCloseBtn"
+          type="button"
+          aria-label="閉じる"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="lightboxScrollArea" class="flex-1 overflow-auto flex items-center justify-center p-3 sm:p-6">
+      <img
+        id="lightboxImg"
+        src=""
+        alt=""
+        class="max-w-full max-h-[82vh] rounded-xl shadow-2xl border border-white/15 transition-all duration-200 cursor-zoom-in"
+      />
+    </div>
+  </div>
+
+  <!-- コピー完了トースト通知 -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300"
+  >
+    <div class="px-4 py-2.5 rounded-full bg-[#382131] text-white text-xs sm:text-sm font-medium border border-[#cd87b9]/60 shadow-xl flex items-center gap-2">
+      <span>🎀</span>
+      <span id="toastText">ページURLをコピーしました！</span>
+    </div>
+  </div>
+
   <script>
-    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbw2eEQ5IkJ_AJzdYtEuM9fTrt2MmmSXp_qq6x3pRHeha4UIC4ANF73dsifwYQh0Yariiw/exec';
+    // =========================================================
+    // ★編集箇所：歌詞カード＆YouTubeリンクデータ
+    // ytId にYouTube動画ID（watch?v=〇〇 の11文字）を入れると、
+    // 小さいMVサムネとYouTubeリンクが自動で反映されます。
+    // =========================================================
+    const LYRICS_SONGS = [
+      {
+        label: '3rd Original Song',
+        date: '2026/12/2',
+        title: 'アピっちゃうもん♡',
+        credits: '作詞：shito, Gom / 作曲：shito / 編曲：HoneyWorks',
+        cardImg: 'apicchaumon-lyrics.jpg',
+        ytId: 'qq-mSLxJjtw',
+      },
+      {
+        label: '2nd Original Song',
+        date: '2026/10/27',
+        title: 'にゃんにゃんきゅるるん猫濃度',
+        credits: '作詞・作曲：ササキトモコ',
+        cardImg: 'nyan-lyrics.jpg',
+        ytId: 'uzN0taK8eC4',
+      },
+      {
+        label: '1st Original Song',
+        date: '2026/8/8',
+        title: 'Re,bloom*',
+        credits: '作詞・作曲：じん / 編曲：じん、すくろーす',
+        cardImg: 'rebloom-lyrics.jpg',
+        ytId: 'aeMXTgGHJCo',
+      },
+    ];
 
-    let ALL_STREAMS = [];
-    let currentMode = 'streams';
-    let currentStatTab = 'year';
-    let selectedYearFilter = '';
+    // =========================================================
+    // 1. 歌詞カード一覧の描画
+    // =========================================================
+    const lyricsGrid = document.getElementById('lyricsGrid');
 
-    const mainContent = document.getElementById('mainContent');
-    const searchInput = document.getElementById('searchInput');
-    const genreFilter = document.getElementById('genreFilter');
-    const keyFilter = document.getElementById('keyFilter');
-    const resultCountLabel = document.getElementById('resultCountLabel');
-    const resetFilterBtn = document.getElementById('resetFilterBtn');
-    const clearYearFilterBtn = document.getElementById('clearYearFilterBtn');
-    const activeYearBanner = document.getElementById('activeYearBanner');
-    const activeYearValue = document.getElementById('activeYearValue');
-    const inlineClearYearBtn = document.getElementById('inlineClearYearBtn');
-    const yearDistributionChart = document.getElementById('yearDistributionChart');
-    const statRankingList = document.getElementById('statRankingList');
-    const jumpToSongsBtn = document.getElementById('jumpToSongsBtn');
-    const songsFilterSection = document.getElementById('songsFilterSection');
+    function renderLyricsCards() {
+      lyricsGrid.innerHTML = LYRICS_SONGS.map((song, idx) => {
+        const cleanId = (song.ytId || '').trim();
+        const hasYt = cleanId.length > 0;
+        const ytUrl = hasYt ? `https://www.youtube.com/watch?v=${cleanId}` : '#';
+        const thumbUrl = hasYt ? `https://img.youtube.com/vi/${cleanId}/hqdefault.jpg` : '';
 
-    function renderKeyBadge(keyText) {
-      if (!keyText) return '';
-      let styleClass = 'bg-white/10 text-[#f3d7eb]/80 border-white/15';
-      if (keyText.includes('原曲')) {
-        styleClass = 'bg-rose-500/20 text-rose-200 border-rose-400/35';
-      } else if (keyText.startsWith('+') || keyText.startsWith('＋')) {
-        styleClass = 'bg-amber-500/20 text-amber-200 border-amber-400/35';
-      } else if (keyText.startsWith('-') || keyText.startsWith('－') || keyText.startsWith('−')) {
-        styleClass = 'bg-sky-500/20 text-sky-200 border-sky-400/35';
-      }
-      return `<span class="inline-block px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold border ${styleClass}">${escapeHtml(keyText)}</span>`;
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function normalizeYear(releaseStr) {
-      const m = String(releaseStr || '').match(/(19\d{2}|20\d{2})/);
-      return m ? m[1] : '';
-    }
-
-    function updateActiveYearUi() {
-      const hasYear = Boolean(selectedYearFilter);
-      clearYearFilterBtn.classList.toggle('hidden', !hasYear);
-      activeYearBanner.classList.toggle('hidden', !hasYear);
-      activeYearBanner.classList.toggle('flex', hasYear);
-
-      if (hasYear) {
-        clearYearFilterBtn.textContent = `${selectedYearFilter}年 絞り込み解除 ×`;
-        activeYearValue.textContent = `${selectedYearFilter}年`;
-      }
-    }
-
-    function clearYearFilter() {
-      selectedYearFilter = '';
-      renderAll();
-    }
-
-    function matchesFilter(song) {
-      const q = searchInput.value.trim().toLowerCase();
-      const g = genreFilter.value;
-      const k = keyFilter.value;
-
-      if (selectedYearFilter) {
-        const y = normalizeYear(song.release);
-        if (y !== selectedYearFilter) return false;
-      }
-
-      if (q) {
-        const hay = `${song.title} ${song.artist} ${song.tieup} ${song.release} ${song.note}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      if (g && song.genre !== g) return false;
-      if (k) {
-        const keyStr = song.key || '';
-        if (k === '原曲' && !keyStr.includes('原曲')) return false;
-        if (k === 'plus' && !(keyStr.startsWith('+') || keyStr.startsWith('＋'))) return false;
-        if (k === 'minus' && !(keyStr.startsWith('-') || keyStr.startsWith('－') || keyStr.startsWith('−'))) return false;
-      }
-      return true;
-    }
-
-    function getAllSongs() {
-      const list = [];
-      ALL_STREAMS.forEach((st) => {
-        st.songs.forEach((s) => list.push(s));
-      });
-      return list;
-    }
-
-    function renderYearDistribution() {
-      const songs = getAllSongs();
-      const yearMap = new Map();
-
-      songs.forEach((s) => {
-        const y = normalizeYear(s.release);
-        if (!y) return;
-        yearMap.set(y, (yearMap.get(y) || 0) + 1);
-      });
-
-      const entries = Array.from(yearMap.entries()).sort((a, b) => Number(b[0]) - Number(a[0]));
-      if (entries.length === 0) {
-        yearDistributionChart.innerHTML = `<div class="text-xs text-[#f3d7eb]/60">リリース年データがありません</div>`;
-        return;
-      }
-
-      const maxCount = Math.max(...entries.map(([, count]) => count), 1);
-
-      yearDistributionChart.innerHTML = entries.map(([year, count]) => {
-        const widthPct = Math.max(8, Math.round((count / maxCount) * 100));
-        const isSelected = selectedYearFilter === year;
-        const barColor = isSelected
-          ? 'bg-gradient-to-r from-[#f3d7eb] to-[#cd87b9]'
-          : 'bg-gradient-to-r from-[#cd87b9]/75 to-[#9e588a]/85 group-hover:from-[#cd87b9] group-hover:to-[#b1699d]';
-
-        return `
-          <button
-            type="button"
-            data-year="${escapeHtml(year)}"
-            class="year-bar-btn group w-full flex items-center gap-2.5 text-left py-1 px-2 rounded-lg hover:bg-white/[0.05] transition cursor-pointer ${isSelected ? 'bg-[#cd87b9]/15 ring-1 ring-[#cd87b9]/50' : ''}"
-          >
-            <span class="shrink-0 w-12 text-xs sm:text-sm font-bold text-[#f3d7eb]">${escapeHtml(year)}年</span>
-            <div class="flex-1 h-4 sm:h-5 rounded-md bg-black/30 overflow-hidden border border-white/10">
-              <div class="h-full ${barColor} transition-all duration-300" style="width: ${widthPct}%"></div>
-            </div>
-            <span class="shrink-0 w-9 text-right text-xs sm:text-sm font-bold text-white">${count}</span>
-          </button>
-        `;
-      }).join('');
-
-      document.querySelectorAll('.year-bar-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const clickedYear = btn.getAttribute('data-year');
-          selectedYearFilter = selectedYearFilter === clickedYear ? '' : clickedYear;
-          renderAll();
-        });
-      });
-    }
-
-function renderStatRanking() {
-      const songs = getAllSongs();
-      const map = new Map();
-
-      songs.forEach((s) => {
-        let label = '';
-        if (currentStatTab === 'year') {
-          const y = normalizeYear(s.release);
-          if (!y) return;
-          label = `${y}年`;
-        } else if (currentStatTab === 'artist') {
-          if (!s.artist) return;
-          label = s.artist;
-        } else if (currentStatTab === 'anime') {
-          const seriesName = String(s.series || '').trim();
-          if (!seriesName) return;
-          label = seriesName;
-        }
-        map.set(label, (map.get(label) || 0) + 1);
-      });
-
-      const ranked = Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
-
-      if (ranked.length === 0) {
-        statRankingList.innerHTML = `<div class="text-xs text-[#f3d7eb]/60">表示できるランキングデータがありません</div>`;
-        return;
-      }
-
-      statRankingList.innerHTML = ranked.map(([label, count], idx) => {
-        const rank = idx + 1;
-        const badgeStyle = rank === 1
-          ? 'bg-amber-400/25 text-amber-200 border-amber-300/50'
-          : rank === 2
-          ? 'bg-slate-300/20 text-slate-200 border-slate-300/40'
-          : rank === 3
-          ? 'bg-orange-400/20 text-orange-200 border-orange-300/40'
-          : 'bg-white/5 text-[#f3d7eb]/70 border-white/10';
-
-        return `
-          <button
-            type="button"
-            data-stat-label="${escapeHtml(label)}"
-            class="stat-item-btn flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] text-left transition cursor-pointer"
-          >
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="shrink-0 w-6 h-6 rounded-lg border ${badgeStyle} flex items-center justify-center text-[11px] font-bold">
-                ${rank}
-              </span>
-              <span class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(label)}</span>
-            </div>
-            <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#cd87b9]/20 text-[#f3d7eb] border border-[#cd87b9]/35">
-              ${count} 曲
-            </span>
-          </button>
-        `;
-      }).join('');
-
-      document.querySelectorAll('.stat-item-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const val = btn.getAttribute('data-stat-label') || '';
-          if (currentStatTab === 'year') {
-            const y = normalizeYear(val);
-            selectedYearFilter = y;
-          } else {
-            searchInput.value = val;
-          }
-          renderAll();
-          songsFilterSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      });
-    }
-
-    function render() {
-      if (currentMode === 'streams') {
-        renderStreamsView();
-      } else {
-        renderRankingView();
-      }
-    }
-
-    function renderAll() {
-      updateActiveYearUi();
-      renderYearDistribution();
-      renderStatRanking();
-      render();
-    }
-
-    function renderStreamsView() {
-      const orderedStreams = [...ALL_STREAMS].reverse();
-      let matchedSongCount = 0;
-      let matchedStreamCount = 0;
-
-      const html = orderedStreams.map((stream) => {
-        const filteredSongs = stream.songs.filter(matchesFilter);
-        if (filteredSongs.length === 0) return '';
-
-        matchedStreamCount++;
-        matchedSongCount += filteredSongs.length;
-
-        const thumbHtml = stream.ytId
+        const ytBarHtml = hasYt
           ? `
-            <a href="${escapeHtml(stream.url)}" target="_blank" rel="noopener noreferrer" class="relative shrink-0 w-full sm:w-52 aspect-video rounded-xl overflow-hidden border border-white/15 bg-black/40 group/thumb">
-              <img src="https://img.youtube.com/vi/${escapeHtml(stream.ytId)}/hqdefault.jpg" alt="${escapeHtml(stream.title)}" loading="lazy" class="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300" />
-              <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-black/75 text-[10px] sm:text-xs text-white font-medium">YouTube ↗</span>
+            <a
+              href="${ytUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 p-2 rounded-xl bg-white/[0.04] hover:bg-[#cd87b9]/20 border border-white/10 hover:border-[#cd87b9]/45 transition group/yt"
+            >
+              <img
+                src="${thumbUrl}"
+                alt="${song.title} MVサムネイル"
+                loading="lazy"
+                onerror="this.style.display='none'"
+                class="w-16 h-10 rounded-lg object-cover shrink-0 border border-white/15 bg-black/40"
+              />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-[#f3d7eb]">
+                  <svg class="w-3.5 h-3.5 text-rose-300 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                  </svg>
+                  <span class="truncate">YouTubeで聴く</span>
+                </div>
+                <p class="text-[10px] text-[#f3d7eb]/60 truncate">MVページを別タブで開く</p>
+              </div>
+              <svg class="w-4 h-4 text-[#f3d7eb]/50 group-hover/yt:text-white group-hover/yt:translate-x-0.5 transition shrink-0 mr-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
             </a>
           `
-          : '';
-
-        const songsRowsHtml = filteredSongs.map((s) => {
-          const noteBadge = s.note
-            ? `<span class="px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-xs font-bold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">${escapeHtml(s.note)}</span>`
-            : '';
-          const genreBadge = s.genre
-            ? `<span class="px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-xs bg-white/5 text-[#f3d7eb]/70 border border-white/10">${escapeHtml(s.genre)}</span>`
-            : '';
-
-          return `
-            <div class="flex items-start sm:items-center justify-between gap-3 py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-xl bg-white/[0.025] hover:bg-white/[0.06] border border-white/[0.06] transition">
-              <div class="flex items-start gap-2.5 sm:gap-3.5 min-w-0 flex-1">
-                <span class="shrink-0 w-6 sm:w-7 text-right font-maru text-xs sm:text-base font-bold text-[#cd87b9] pt-0.5">${s.no}.</span>
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                    <span class="font-bold text-xs sm:text-lg text-white leading-snug">${escapeHtml(s.title)}</span>
-                    ${noteBadge}
-                  </div>
-                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-[#f3d7eb]/70 mt-0.5 sm:mt-1">
-                    <span>${escapeHtml(s.artist)}</span>
-                    ${s.tieup ? `<span class="text-[#f3d7eb]/45">／ ${escapeHtml(s.tieup)}</span>` : ''}
-                    ${s.release ? `<span class="text-[#f3d7eb]/40">(${escapeHtml(s.release)})</span>` : ''}
-                  </div>
-                </div>
-              </div>
-
-              <div class="shrink-0 flex flex-col sm:flex-row items-end sm:items-center gap-1.5 sm:gap-2">
-                ${genreBadge}
-                ${renderKeyBadge(s.key)}
-              </div>
+          : `
+            <div class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/[0.03] border border-dashed border-white/15 text-[11px] text-[#f3d7eb]/55">
+              <span class="w-12 h-7 rounded bg-white/5 border border-white/10 flex items-center justify-center text-[9px] shrink-0">YT</span>
+              <span class="truncate">YouTube動画IDを設定するとサムネ付きリンクが表示されます</span>
             </div>
           `;
-        }).join('');
 
         return `
-          <article class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5 pb-3.5 sm:pb-4 border-b border-white/10">
-              ${thumbHtml}
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-2 mb-1 sm:mb-1.5">
-                  <span class="px-2.5 sm:px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#cd87b9]/25 text-[#f3d7eb] border border-[#cd87b9]/40">
-                    ${escapeHtml(stream.date)}
-                  </span>
-                  <span class="text-[11px] sm:text-xs text-[#f3d7eb]/65">全 ${stream.songs.length} 曲</span>
-                </div>
-                <h2 class="font-maru text-base sm:text-2xl font-bold text-white leading-snug">
-                  ${escapeHtml(stream.title)}
-                </h2>
-              </div>
-            </div>
+          <div class="glass-card group rounded-2xl overflow-hidden flex flex-col">
+            <button
+              type="button"
+              data-lightbox-index="${idx}"
+              class="lyrics-card-btn relative aspect-video w-full overflow-hidden bg-[#261722] border-b border-white/10 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#cd87b9]"
+            >
+              <img
+                src="${song.cardImg}"
+                alt="${song.title} 歌詞カード"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#190f16]/75 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+              <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/60 text-white border border-white/20 backdrop-blur-sm">
+                <svg class="w-3.5 h-3.5 text-[#f3d7eb]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14zm0-10v6m-3-3h6" />
+                </svg>
+                <span>拡大して読む</span>
+              </span>
+            </button>
 
-            <div class="space-y-1.5 sm:space-y-2">
-              ${songsRowsHtml}
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[11px] font-semibold text-[#cd87b9]">${song.label}</span>
+                  <span class="text-[11px] text-[#f3d7eb]/65">${song.date}</span>
+                </div>
+                <h3 class="font-maru text-base sm:text-lg font-bold text-white">
+                  ${song.title}
+                </h3>
+                <p class="text-[11px] sm:text-xs text-[#f3d7eb]/70 mt-1 truncate">
+                  ${song.credits}
+                </p>
+              </div>
+
+              ${ytBarHtml}
             </div>
-          </article>
+          </div>
         `;
       }).join('');
 
-      resultCountLabel.textContent = `${matchedStreamCount} 回の配信・${matchedSongCount} 曲を表示中`;
-      mainContent.innerHTML = html || `<div class="glass-card rounded-2xl p-8 text-center text-sm text-[#f3d7eb]/70">条件に一致する楽曲が見つかりませんでした</div>`;
-    }
-
-    function renderRankingView() {
-      const map = new Map();
-
-      ALL_STREAMS.forEach((stream) => {
-        stream.songs.forEach((song) => {
-          if (!matchesFilter(song)) return;
-          const key = `${song.title}___${song.artist}`;
-          if (!map.has(key)) {
-            map.set(key, {
-              title: song.title,
-              artist: song.artist,
-              tieup: song.tieup,
-              keys: new Set(),
-              history: []
-            });
-          }
-          const entry = map.get(key);
-          if (song.key) entry.keys.add(song.key);
-          entry.history.push({
-            date: song.date,
-            url: song.streamUrl
-          });
+      document.querySelectorAll('.lyrics-card-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-lightbox-index'));
+          const s = LYRICS_SONGS[i];
+          if (!s) return;
+          openLightbox(
+            s.cardImg,
+            `${s.title}（結城さくな）`,
+            `${s.credits} ｜ 公開：${s.date}`
+          );
         });
       });
-
-      const ranked = Array.from(map.values()).sort((a, b) => b.history.length - a.history.length);
-      resultCountLabel.textContent = `全 ${ranked.length} 曲（歌唱回数順）`;
-
-      const html = ranked.map((item, idx) => {
-        const rank = idx + 1;
-        const rankStyle = rank === 1
-          ? 'bg-amber-400/25 text-amber-200 border-amber-300/50'
-          : rank === 2
-          ? 'bg-slate-300/20 text-slate-200 border-slate-300/40'
-          : rank === 3
-          ? 'bg-orange-400/20 text-orange-200 border-orange-300/40'
-          : 'bg-white/5 text-[#f3d7eb]/70 border-white/10';
-
-        const keyBadges = Array.from(item.keys).map(renderKeyBadge).join(' ');
-        const datesHtml = item.history.slice().reverse().map((h) => {
-          if (h.url) {
-            return `<a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded bg-white/5 hover:bg-[#cd87b9]/25 text-[10px] sm:text-xs text-[#f3d7eb]/80 border border-white/10 transition">${escapeHtml(h.date)} ↗</a>`;
-          }
-          return `<span class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded bg-white/5 text-[10px] sm:text-xs text-[#f3d7eb]/70 border border-white/10">${escapeHtml(h.date)}</span>`;
-        }).join('');
-
-        return `
-          <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-2.5 sm:gap-3">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-start gap-3 sm:gap-3.5 min-w-0">
-                <span class="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl border ${rankStyle} flex items-center justify-center font-maru text-xs sm:text-sm font-bold">
-                  ${rank}
-                </span>
-                <div class="min-w-0">
-                  <h3 class="font-maru text-sm sm:text-xl font-bold text-white leading-snug">
-                    ${escapeHtml(item.title)}
-                  </h3>
-                  <p class="text-xs sm:text-sm text-[#f3d7eb]/75 mt-0.5">
-                    ${escapeHtml(item.artist)} ${item.tieup ? `／ ${escapeHtml(item.tieup)}` : ''}
-                  </p>
-                </div>
-              </div>
-
-              <div class="shrink-0 text-right">
-                <span class="inline-block px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#cd87b9]/25 text-white border border-[#cd87b9]/45">
-                  ${item.history.length} 回
-                </span>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 sm:pt-2.5 border-t border-white/10">
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${keyBadges}
-              </div>
-              <div class="flex flex-wrap items-center gap-1 sm:gap-1.5">
-                ${datesHtml}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      mainContent.innerHTML = html || `<div class="glass-card rounded-2xl p-8 text-center text-sm text-[#f3d7eb]/70">条件に一致する楽曲が見つかりませんでした</div>`;
     }
 
-    async function init() {
+    renderLyricsCards();
+
+    // =========================================================
+    // 2. カテゴリフィルタ切り替え処理
+    // =========================================================
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.content-section');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        sections.forEach((sec) => {
+          const secType = sec.getAttribute('data-section');
+          sec.style.display = (target === 'all' || target === secType) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // =========================================================
+    // 3. URLコピー＆トースト通知処理
+    // =========================================================
+    const copyBtn = document.getElementById('copyUrlBtn');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    copyBtn.addEventListener('click', () => {
+      const urlText = window.location.href;
+      const tempInput = document.createElement('textarea');
+      tempInput.value = urlText;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
       try {
-        const res = await fetch(GAS_API_URL);
-        const data = await res.json();
-        if (data.error) throw new Error(data.error);
-
-        ALL_STREAMS = data.streams || [];
-        document.getElementById('lastUpdatedBadge').textContent = `最終同期：${data.updatedAt || '-'}`;
-
-        let totalSongs = 0;
-        const uniqueSet = new Set();
-        const genreSet = new Set();
-
-        ALL_STREAMS.forEach((st) => {
-          st.songs.forEach((s) => {
-            totalSongs++;
-            uniqueSet.add(`${s.title}___${s.artist}`);
-            if (s.genre) genreSet.add(s.genre);
-          });
-        });
-
-        document.getElementById('statStreams').textContent = `${ALL_STREAMS.length} 回`;
-        document.getElementById('statTotalSongs').textContent = `${totalSongs} 曲`;
-        document.getElementById('statUniqueSongs').textContent = `${uniqueSet.size} 曲`;
-
-        Array.from(genreSet).sort().forEach((g) => {
-          const opt = document.createElement('option');
-          opt.value = g;
-          opt.textContent = g;
-          genreFilter.appendChild(opt);
-        });
-
-        renderAll();
+        document.execCommand('copy');
+        showToast('ページURLをコピーしました！');
       } catch (err) {
-        console.error(err);
-        mainContent.innerHTML = `
-          <div class="glass-card rounded-2xl p-6 text-center space-y-2 border border-rose-400/40">
-            <p class="font-maru font-bold text-rose-200">データの読み込みに失敗しました</p>
-            <p class="text-xs text-[#f3d7eb]/80">${escapeHtml(err.message)}</p>
-          </div>
-        `;
+        console.error('Copy failed:', err);
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // =========================================================
+    // 4. 歌詞カード拡大ライトボックス処理
+    // =========================================================
+    const lightbox = document.getElementById('lyricsLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxMeta = document.getElementById('lightboxMeta');
+    const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+    const lightboxZoomBtn = document.getElementById('lightboxZoomBtn');
+    const lightboxScrollArea = document.getElementById('lightboxScrollArea');
+
+    let isZoomed = false;
+
+    function setLightboxZoom(zoom) {
+      isZoomed = zoom;
+      if (isZoomed) {
+        lightboxImg.classList.remove('max-w-full', 'max-h-[82vh]', 'cursor-zoom-in');
+        lightboxImg.classList.add('max-w-none', 'w-[1400px]', 'cursor-zoom-out');
+        lightboxScrollArea.classList.remove('items-center', 'justify-center');
+        lightboxScrollArea.classList.add('items-start', 'justify-start');
+        lightboxZoomBtn.textContent = '🔍 全体表示';
+      } else {
+        lightboxImg.classList.remove('max-w-none', 'w-[1400px]', 'cursor-zoom-out');
+        lightboxImg.classList.add('max-w-full', 'max-h-[82vh]', 'cursor-zoom-in');
+        lightboxScrollArea.classList.remove('items-start', 'justify-start');
+        lightboxScrollArea.classList.add('items-center', 'justify-center');
+        lightboxZoomBtn.textContent = '🔍 拡大切替';
       }
     }
 
-    jumpToSongsBtn.addEventListener('click', () => {
-      songsFilterSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function openLightbox(src, title, meta) {
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+      lightboxTitle.textContent = title;
+      lightboxMeta.textContent = meta;
+      setLightboxZoom(false);
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    lightboxZoomBtn.addEventListener('click', () => setLightboxZoom(!isZoomed));
+    lightboxImg.addEventListener('click', () => setLightboxZoom(!isZoomed));
+    lightboxCloseBtn.addEventListener('click', closeLightbox);
+
+    lightboxScrollArea.addEventListener('click', (e) => {
+      if (e.target === lightboxScrollArea) {
+        closeLightbox();
+      }
     });
 
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentMode = btn.getAttribute('data-mode');
-        render();
-      });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        closeLightbox();
+      }
     });
-
-    document.querySelectorAll('.stat-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.stat-tab-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentStatTab = btn.getAttribute('data-stat-tab');
-        renderStatRanking();
-      });
-    });
-
-    searchInput.addEventListener('input', render);
-    genreFilter.addEventListener('change', render);
-    keyFilter.addEventListener('change', render);
-
-    clearYearFilterBtn.addEventListener('click', clearYearFilter);
-    inlineClearYearBtn.addEventListener('click', clearYearFilter);
-
-    resetFilterBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      genreFilter.value = '';
-      keyFilter.value = '';
-      selectedYearFilter = '';
-      renderAll();
-    });
-
-    init();
   </script>
 </body>
 </html>
